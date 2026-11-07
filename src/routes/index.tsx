@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import hero from "@/assets/hero.jpg";
 import suite from "@/assets/suite.jpg";
 import { useState } from "react";
+import { CaptionStudio } from "@/components/CaptionStudio";
 
 const CA = "AxSMh6cRzWATTfHyLwzFqht7j9tP4umzV544nMipCoin";
 const PUMP_URL = `https://pump.fun/coin/${CA}`;
@@ -116,6 +117,8 @@ function Index() {
           ))}
         </div>
       </section>
+
+      <CaptionStudio />
 
       <Marquee />
 
