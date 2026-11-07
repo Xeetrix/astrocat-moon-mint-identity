@@ -1,6 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
 import hero from "@/assets/hero.jpg";
 import suite from "@/assets/suite.jpg";
+import { useState } from "react";
+
+const CA = "AxSMh6cRzWATTfHyLwzFqht7j9tP4umzV544nMipCoin";
+const PUMP_URL = `https://pump.fun/coin/${CA}`;
+
+function PumpPill({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-label="pump.fun">
+      <g transform="rotate(-45 32 32)">
+        <rect x="6" y="20" width="52" height="24" rx="12" fill="var(--pump)" stroke="var(--background)" strokeWidth="3" />
+        <path d="M32 20h14a12 12 0 0 1 0 24H32z" fill="var(--foreground)" />
+        <rect x="6" y="20" width="52" height="24" rx="12" fill="none" stroke="var(--background)" strokeWidth="3" />
+      </g>
+    </svg>
+  );
+}
+
+function CopyCA() {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="mx-auto mt-10 flex max-w-2xl flex-col items-center gap-3 rounded-2xl border-2 border-primary bg-card p-4 sm:flex-row">
+      <span className="font-display text-primary">CA</span>
+      <code className="flex-1 break-all text-sm">{CA}</code>
+      <button
+        onClick={() => { navigator.clipboard.writeText(CA); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
+        className="rounded-full bg-primary px-5 py-2 font-display text-sm text-primary-foreground"
+      >{copied ? "Copied ✓" : "Copy"}</button>
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -16,7 +46,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const ticker = ["ASTROCAT CTO", "$ASTRO", "COMMUNITY RUN", "TO THE MOON", "ONE PAW AT A TIME"];
+const ticker = ["POWERED BY PUMP.FUN", "ASTROCAT CTO", "$ASTRO", "COMMUNITY RUN", "TO THE MOON", "ONE PAW AT A TIME"];
 
 function Marquee() {
   const items = [...ticker, ...ticker, ...ticker, ...ticker];
@@ -36,8 +66,8 @@ function Index() {
     <main className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border bg-background/80 px-6 py-4 backdrop-blur">
         <span className="font-display text-xl text-primary">ASTROCAT</span>
-        <a href="#buy" className="rounded-full bg-primary px-5 py-2 font-display text-sm text-primary-foreground hover:opacity-90">
-          Grab your $ASTRO ↗
+        <a href={PUMP_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-primary px-5 py-2 font-display text-sm text-primary-foreground hover:opacity-90">
+          <PumpPill className="h-5 w-5" /> Grab your $ASTRO ↗
         </a>
       </header>
 
@@ -54,9 +84,13 @@ function Index() {
         </h1>
         <p className="mt-6 text-xl text-muted-foreground">The first cat astronaut on the blockchain. A home for space-loving degens.</p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <a id="buy" href="#" className="rounded-full bg-primary px-7 py-3 font-display text-primary-foreground">Buy $ASTRO ↗</a>
+          <a id="buy" href={PUMP_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-display text-primary-foreground"><PumpPill /> Buy on pump.fun ↗</a>
           <a href="#" className="rounded-full border-2 border-primary px-7 py-3 font-display text-primary">Join the community ↗</a>
         </div>
+        <CopyCA />
+        <a href={PUMP_URL} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 text-muted-foreground hover:text-foreground">
+          <PumpPill className="h-8 w-8" /> Launched on <span className="font-display text-pump">pump.fun</span>
+        </a>
         <p className="mt-10 font-display text-4xl text-primary">10,000+ <span className="text-base text-muted-foreground">holders</span></p>
       </section>
 
@@ -74,7 +108,7 @@ function Index() {
       <section className="mx-auto max-w-6xl px-6 py-20">
         <h2 className="text-center font-display text-4xl md:text-5xl">Tokenomics. <em className="text-primary">Simple.</em></h2>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {[["1B", "Total supply"], ["0%", "Tax"], ["100%", "Community"]].map(([v, l]) => (
+          {[["1B", "Total supply"], ["0%", "Tax"], ["pump.fun", "Fair launch"]].map(([v, l]) => (
             <div key={l} className="rounded-2xl border border-border bg-card p-8 text-center">
               <p className="font-display text-5xl text-primary">{v}</p>
               <p className="mt-2 text-muted-foreground">{l}</p>
@@ -87,6 +121,7 @@ function Index() {
 
       <footer className="px-6 py-12 text-center text-sm text-muted-foreground">
         $ASTRO is a meme coin with no intrinsic value. Not financial advice. © 2026 AstroCat Coin.
+        <span className="mt-3 flex items-center justify-center gap-2"><PumpPill className="h-5 w-5" /> Powered by pump.fun</span>
       </footer>
     </main>
   );
