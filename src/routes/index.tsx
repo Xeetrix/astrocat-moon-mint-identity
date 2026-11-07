@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import hero from "@/assets/hero.jpg";
 import suite from "@/assets/suite.jpg";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CaptionStudio } from "@/components/CaptionStudio";
 
 const CA = "AxSMh6cRzWATTfHyLwzFqht7j9tP4umzV544nMipCoin";
@@ -62,7 +62,20 @@ function Marquee() {
   );
 }
 
+function useScrollReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll("[data-reveal]");
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+      { threshold: 0.15 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
 function Index() {
+  useScrollReveal();
   return (
     <main className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border bg-background/80 px-6 py-4 backdrop-blur">
@@ -87,7 +100,7 @@ function Index() {
 
       <Marquee />
 
-      <section className="mx-auto max-w-5xl px-6 py-24 text-center">
+      <section data-reveal className="mx-auto max-w-5xl px-6 py-24 text-center">
         <h2 className="font-display text-5xl leading-tight md:text-7xl">
           Welcome to AstroCat. <em className="text-primary">One paw at a time.</em>
         </h2>
@@ -103,7 +116,7 @@ function Index() {
         <p className="mt-10 font-display text-4xl text-primary">10,000+ <span className="text-base text-muted-foreground">holders</span></p>
       </section>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2">
+      <section data-reveal className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2">
         <div>
           <h2 className="font-display text-4xl md:text-5xl">Before the moon, <em className="text-primary">there was a cat.</em></h2>
           <p className="mt-6 text-lg text-muted-foreground">
@@ -114,11 +127,11 @@ function Index() {
         <img src={suite} alt="AstroCat Coin artwork" loading="lazy" className="w-full rounded-2xl border-2 border-primary shadow-[var(--shadow-glow)]" />
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-20">
+      <section data-reveal className="mx-auto max-w-6xl px-6 py-20">
         <h2 className="text-center font-display text-4xl md:text-5xl">Tokenomics. <em className="text-primary">Simple.</em></h2>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[["1B", "Total supply"], ["0%", "Tax"], ["pump.fun", "Fair launch"]].map(([v, l]) => (
-            <div key={l} className="rounded-2xl border border-border bg-card p-8 text-center">
+            <div key={l} data-reveal className="rounded-2xl border border-border bg-card p-8 text-center">
               <p className="font-display text-5xl text-primary">{v}</p>
               <p className="mt-2 text-muted-foreground">{l}</p>
             </div>

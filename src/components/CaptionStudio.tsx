@@ -32,7 +32,7 @@ export function CaptionStudio() {
       {error && <p className="mt-4 text-center text-destructive">{error}</p>}
       <div className="mt-10 grid gap-4 md:grid-cols-2">
         {captions.map((c, i) => (
-          <div key={i} className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6">
+          <div key={i} data-reveal="" className="in flex flex-col gap-4 rounded-2xl border border-border bg-card p-6">
             <span className="w-fit rounded-full bg-secondary px-3 py-1 text-xs font-semibold uppercase text-primary">{c.platform}</span>
             <p className="flex-1 whitespace-pre-wrap">{c.text}</p>
             <button
