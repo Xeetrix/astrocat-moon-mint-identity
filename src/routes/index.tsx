@@ -72,17 +72,25 @@ function Index() {
         </a>
       </header>
 
-      <section className="relative">
-        <img src={hero} alt="AstroCat waving on a golden coin on the moon" width={1600} height={912} className="h-[70vh] w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+      <section className="relative h-[92vh] overflow-hidden">
+        <img src={hero} alt="AstroCat waving on a golden coin on the moon" width={1600} height={912} className="kenburns absolute inset-0 h-full w-full object-cover" />
+        <div className="vignette absolute inset-0" />
+        <div className="grain absolute inset-0" />
+        <div className="absolute inset-x-0 top-0 h-[8vh] bg-background" />
+        <div className="absolute inset-x-0 bottom-0 h-[8vh] bg-background" />
+        <div className="absolute inset-x-0 bottom-[14vh] px-6 text-center">
+          <p className="reveal font-display text-sm uppercase tracking-[0.5em] text-primary" style={{ animationDelay: "0.4s" }}>A pump.fun original</p>
+          <h1 className="reveal mt-4 font-display text-6xl tracking-tight md:text-8xl" style={{ animationDelay: "1s" }}>ASTROCAT</h1>
+          <p className="reveal mt-3 text-lg text-muted-foreground" style={{ animationDelay: "1.8s" }}>To the moon, one paw at a time.</p>
+        </div>
       </section>
 
       <Marquee />
 
       <section className="mx-auto max-w-5xl px-6 py-24 text-center">
-        <h1 className="font-display text-5xl leading-tight md:text-7xl">
+        <h2 className="font-display text-5xl leading-tight md:text-7xl">
           Welcome to AstroCat. <em className="text-primary">One paw at a time.</em>
-        </h1>
+        </h2>
         <p className="mt-6 text-xl text-muted-foreground">The first cat astronaut on the blockchain. A home for space-loving degens.</p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <a id="buy" href={PUMP_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-display text-primary-foreground"><PumpPill /> Buy on pump.fun ↗</a>
