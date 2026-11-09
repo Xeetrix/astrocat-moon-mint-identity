@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { CaptionStudio } from "@/components/CaptionStudio";
 
 const CA = "AxSMh6cRzWATTfHyLwzFqht7j9tP4umzV544nMipCoin";
+const X_URL = "https://x.com/AstroCatCoinSol";
 const PUMP_URL = `https://pump.fun/coin/${CA}`;
 
 function PumpPill({ className = "h-6 w-6" }: { className?: string }) {
@@ -80,9 +81,12 @@ function Index() {
     <main className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border bg-background/80 px-6 py-4 backdrop-blur">
         <span className="font-display text-xl text-primary">ASTROCAT</span>
+        <div className="flex items-center gap-3">
+        <a href={X_URL} target="_blank" rel="noreferrer" aria-label="AstroCat on X" className="rounded-full border-2 border-primary px-3 py-1.5 font-display text-primary">𝕏</a>
         <a href={PUMP_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-primary px-5 py-2 font-display text-sm text-primary-foreground hover:opacity-90">
-          <PumpPill className="h-5 w-5" /> Grab your $ASTRO ↗
+          <PumpPill className="h-5 w-5" /> <span className="hidden sm:inline">Grab your</span> $ASTRO ↗
         </a>
+        </div>
       </header>
 
       <section className="relative h-[92vh] overflow-hidden">
@@ -100,14 +104,14 @@ function Index() {
 
       <Marquee />
 
-      <section data-reveal className="mx-auto max-w-5xl px-6 py-24 text-center">
+      <section data-reveal className="mx-auto max-w-5xl px-6 py-16 text-center md:py-24">
         <h2 className="font-display text-5xl leading-tight md:text-7xl">
           Welcome to AstroCat. <em className="text-primary">One paw at a time.</em>
         </h2>
         <p className="mt-6 text-xl text-muted-foreground">The first cat astronaut on the blockchain. A home for space-loving degens.</p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <a id="buy" href={PUMP_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-display text-primary-foreground"><PumpPill /> Buy on pump.fun ↗</a>
-          <a href="#" className="rounded-full border-2 border-primary px-7 py-3 font-display text-primary">Join the community ↗</a>
+          <a href={X_URL} target="_blank" rel="noreferrer" className="rounded-full border-2 border-primary px-7 py-3 font-display text-primary">Follow on 𝕏 ↗</a>
         </div>
         <CopyCA />
         <a href={PUMP_URL} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 text-muted-foreground hover:text-foreground">
@@ -116,7 +120,7 @@ function Index() {
         <p className="mt-10 font-display text-4xl text-primary">10,000+ <span className="text-base text-muted-foreground">holders</span></p>
       </section>
 
-      <section data-reveal className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2">
+      <section data-reveal className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-14 md:py-20 md:grid-cols-2">
         <div>
           <h2 className="font-display text-4xl md:text-5xl">Before the moon, <em className="text-primary">there was a cat.</em></h2>
           <p className="mt-6 text-lg text-muted-foreground">
@@ -127,7 +131,7 @@ function Index() {
         <img src={suite} alt="AstroCat Coin artwork" loading="lazy" className="w-full rounded-2xl border-2 border-primary shadow-[var(--shadow-glow)]" />
       </section>
 
-      <section data-reveal className="mx-auto max-w-6xl px-6 py-20">
+      <section data-reveal className="mx-auto max-w-6xl px-6 py-14 md:py-20">
         <h2 className="text-center font-display text-4xl md:text-5xl">Tokenomics. <em className="text-primary">Simple.</em></h2>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[["1B", "Total supply"], ["0%", "Tax"], ["pump.fun", "Fair launch"]].map(([v, l]) => (
@@ -145,6 +149,7 @@ function Index() {
 
       <footer className="px-6 py-12 text-center text-sm text-muted-foreground">
         $ASTRO is a meme coin with no intrinsic value. Not financial advice. © 2026 AstroCat Coin.
+        <a href={X_URL} target="_blank" rel="noreferrer" className="mt-3 block text-primary">Follow @AstroCatCoinSol on 𝕏</a>
         <span className="mt-3 flex items-center justify-center gap-2"><PumpPill className="h-5 w-5" /> Powered by pump.fun</span>
       </footer>
     </main>

@@ -19,7 +19,7 @@ export function CaptionStudio() {
   };
 
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
+    <section className="mx-auto max-w-6xl px-6 py-14 md:py-20">
       <h2 className="text-center font-display text-4xl md:text-5xl">
         Spread the word. <em className="text-primary">Copy & post.</em>
       </h2>
