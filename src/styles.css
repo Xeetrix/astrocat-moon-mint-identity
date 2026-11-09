@@ -196,6 +196,6 @@ html { scroll-behavior: smooth; }
 .lift:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: var(--shadow-glow); border-color: var(--primary); }
 .shine { background: linear-gradient(110deg, var(--foreground) 40%, var(--primary) 50%, var(--foreground) 60%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 5s linear 2.5s infinite; }
 @keyframes shine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
-.live-dot { width: .6rem; height: .6rem; border-radius: 9999px; background: var(--pump); box-shadow: 0 0 0 0 var(--pump); animation: ping 1.6s infinite; }
+.live-dot { display: inline-block; flex: none; width: .6rem; height: .6rem; border-radius: 9999px; background: var(--pump); box-shadow: 0 0 0 0 var(--pump); animation: ping 1.6s infinite; }
 @keyframes ping { 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (prefers-reduced-motion: reduce) { .stars, .float, .shine, .live-dot { animation: none; } }

@@ -119,7 +119,7 @@ function Index() {
         <a href={PUMP_URL} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 text-muted-foreground hover:text-foreground">
           <PumpPill className="h-8 w-8" /> Launched on <span className="font-display text-pump">pump.fun</span>
         </a>
-        <p className="mt-10 inline-flex items-center gap-3 rounded-full border border-primary/40 px-5 py-2 text-sm"><span className="live-dot" /> Just launched — you're early, cadet.</p>
+        <p className="mx-auto mt-8 flex w-fit items-center gap-3 rounded-full border border-primary/40 px-5 py-2 text-sm"><span className="live-dot" /> Just launched — you're early, cadet.</p>
       </section>
 
       <section data-reveal className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-14 md:py-20 md:grid-cols-2">
