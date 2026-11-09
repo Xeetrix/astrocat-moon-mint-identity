@@ -48,7 +48,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const ticker = ["POWERED BY PUMP.FUN", "ASTROCAT CTO", "$ASTRO", "COMMUNITY RUN", "TO THE MOON", "ONE PAW AT A TIME"];
+const ticker = ["POWERED BY PUMP.FUN", "JUST LAUNCHED", "$ASTRO", "COMMUNITY RUN", "TO THE MOON", "ONE PAW AT A TIME"];
 
 function Marquee() {
   const items = [...ticker, ...ticker, ...ticker, ...ticker];
@@ -78,7 +78,9 @@ function useScrollReveal() {
 function Index() {
   useScrollReveal();
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
+      <div className="stars pointer-events-none fixed inset-0 z-0" />
+      <div className="relative z-10">
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border bg-background/80 px-6 py-4 backdrop-blur">
         <span className="font-display text-xl text-primary">ASTROCAT</span>
         <div className="flex items-center gap-3">
@@ -97,7 +99,7 @@ function Index() {
         <div className="absolute inset-x-0 bottom-0 h-[8vh] bg-background" />
         <div className="absolute inset-x-0 bottom-[14vh] px-6 text-center">
           <p className="reveal font-display text-sm uppercase tracking-[0.5em] text-primary" style={{ animationDelay: "0.4s" }}>A pump.fun original</p>
-          <h1 className="reveal mt-4 font-display text-6xl tracking-tight md:text-8xl" style={{ animationDelay: "1s" }}>ASTROCAT</h1>
+          <h1 className="reveal mt-4 font-display text-6xl tracking-tight md:text-8xl" style={{ animationDelay: "1s" }}><span className="shine">ASTROCAT</span></h1>
           <p className="reveal mt-3 text-lg text-muted-foreground" style={{ animationDelay: "1.8s" }}>To the moon, one paw at a time.</p>
         </div>
       </section>
@@ -108,7 +110,7 @@ function Index() {
         <h2 className="font-display text-5xl leading-tight md:text-7xl">
           Welcome to AstroCat. <em className="text-primary">One paw at a time.</em>
         </h2>
-        <p className="mt-6 text-xl text-muted-foreground">The first cat astronaut on the blockchain. A home for space-loving degens.</p>
+        <p className="mt-6 text-xl text-muted-foreground">Freshly launched on pump.fun. No VCs, no presale — just a cat, a coin and whoever climbs aboard first.</p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <a id="buy" href={PUMP_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-display text-primary-foreground"><PumpPill /> Buy on pump.fun ↗</a>
           <a href={X_URL} target="_blank" rel="noreferrer" className="rounded-full border-2 border-primary px-7 py-3 font-display text-primary">Follow on 𝕏 ↗</a>
@@ -117,25 +119,25 @@ function Index() {
         <a href={PUMP_URL} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 text-muted-foreground hover:text-foreground">
           <PumpPill className="h-8 w-8" /> Launched on <span className="font-display text-pump">pump.fun</span>
         </a>
-        <p className="mt-10 font-display text-4xl text-primary">10,000+ <span className="text-base text-muted-foreground">holders</span></p>
+        <p className="mt-10 inline-flex items-center gap-3 rounded-full border border-primary/40 px-5 py-2 text-sm"><span className="live-dot" /> Just launched — you're early, cadet.</p>
       </section>
 
       <section data-reveal className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-14 md:py-20 md:grid-cols-2">
         <div>
           <h2 className="font-display text-4xl md:text-5xl">Before the moon, <em className="text-primary">there was a cat.</em></h2>
           <p className="mt-6 text-lg text-muted-foreground">
-            Every great mission needs a pilot. We gave the cat a helmet, minted a gold coin, and launched it to the stars. Run by the community, fueled by memes.
+            Every great mission needs a pilot. We gave the cat a helmet, minted a gold coin, and launched it to the stars. Day one of the mission. The crew is forming right now.
           </p>
           <p className="mt-4 text-lg">Welcome aboard, cadet.</p>
         </div>
-        <img src={suite} alt="AstroCat Coin artwork" loading="lazy" className="w-full rounded-2xl border-2 border-primary shadow-[var(--shadow-glow)]" />
+        <img src={suite} alt="AstroCat Coin artwork" loading="lazy" className="float tilt w-full rounded-2xl border-2 border-primary shadow-[var(--shadow-glow)]" />
       </section>
 
       <section data-reveal className="mx-auto max-w-6xl px-6 py-14 md:py-20">
         <h2 className="text-center font-display text-4xl md:text-5xl">Tokenomics. <em className="text-primary">Simple.</em></h2>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[["1B", "Total supply"], ["0%", "Tax"], ["pump.fun", "Fair launch"]].map(([v, l]) => (
-            <div key={l} data-reveal className="rounded-2xl border border-border bg-card p-8 text-center">
+            <div key={l} data-reveal className="lift rounded-2xl border border-border bg-card p-8 text-center">
               <p className="font-display text-5xl text-primary">{v}</p>
               <p className="mt-2 text-muted-foreground">{l}</p>
             </div>
@@ -152,6 +154,7 @@ function Index() {
         <a href={X_URL} target="_blank" rel="noreferrer" className="mt-3 block text-primary">Follow @AstroCatCoinSol on 𝕏</a>
         <span className="mt-3 flex items-center justify-center gap-2"><PumpPill className="h-5 w-5" /> Powered by pump.fun</span>
       </footer>
+      </div>
     </main>
   );
 }
