@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import hero from "@/assets/hero-retro.jpg";
-import suite from "@/assets/suite.jpg";
+import heroAsset from "@/assets/astrocat-coin-hero.webp.asset.json";
+import rocket from "@/assets/astrocat-rocket.jpg";
+import moon from "@/assets/astrocat-moon.jpg";
+
+const hero = heroAsset.url;
 import { useEffect, useState, type CSSProperties } from "react";
 import { CaptionStudio } from "@/components/CaptionStudio";
 
@@ -177,7 +180,10 @@ function Index() {
       <div className="relative z-10">
         <header className="sticky top-0 z-40 border-b-[3px] border-foreground bg-background/90 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
-            <a href="#top" className="font-display text-2xl text-primary [-webkit-text-stroke:1.5px_var(--foreground)]">ASTROCAT</a>
+            <a href="#top" className="flex items-center gap-2 font-display text-2xl text-primary [-webkit-text-stroke:1.5px_var(--foreground)]">
+              <img src="/favicon.png?v=astrocoin" alt="" width={36} height={36} className="ink-sm h-9 w-9 rounded-full" />
+              ASTROCAT
+            </a>
             <nav className="hidden items-center gap-6 font-medium md:flex">
               <a href="#story" className="hover:text-primary">Story</a>
               <a href="#how-to-buy" className="hover:text-primary">How to buy</a>
@@ -215,7 +221,7 @@ function Index() {
           <div className="hero-in relative mx-auto w-full max-w-md lg:max-w-none" style={d(0.35)}>
             <div className="sunburst absolute -inset-[18%]" />
             <div data-parallax="0.08" className="relative">
-              <img src={hero} alt="Cartoon AstroCat in a space helmet waving from a giant gold coin" width={1200} height={1200} className="float ink aspect-square w-full rounded-full object-cover" />
+              <img src={hero} alt="Gold AstroCat Coin with a cat astronaut in deep space, $ASTRO" width={512} height={512} className="float ink aspect-square w-full rounded-[2.5rem] object-cover" />
             </div>
             <span className="wobble ink-sm absolute -left-2 top-6 rounded-full bg-sun px-4 py-2 font-display text-lg">$ASTRO</span>
             <span className="wobble ink-sm absolute -right-2 bottom-10 rounded-full bg-accent px-4 py-2 font-display text-lg" style={{ animationDelay: "-2s" }}>1B supply</span>
@@ -251,7 +257,7 @@ function Index() {
           </div>
           <div data-reveal="right" style={d(0.15)} className="relative">
             <div data-parallax="-0.06">
-              <img src={suite} alt="AstroCat Coin artwork panels" loading="lazy" className="ink w-full rotate-2 rounded-3xl transition-transform duration-500 hover:rotate-0" />
+              <img src={rocket} alt="Gold AstroCat riding a rocket toward a golden moon with a trail of coins" loading="lazy" width={1024} height={1024} className="ink aspect-square w-full rotate-2 rounded-3xl object-cover transition-transform duration-500 hover:rotate-0" />
             </div>
             <span className="ink-sm absolute -bottom-5 -left-3 -rotate-6 rounded-full bg-primary px-4 py-2 font-display text-primary-foreground">Mission log #001</span>
           </div>
@@ -280,12 +286,13 @@ function Index() {
 
         {/* FINAL CTA */}
         <section className="mx-auto max-w-5xl px-6 pb-24">
-          <div data-reveal="pop" className="ink relative overflow-hidden rounded-[2rem] bg-accent px-6 py-14 text-center">
+          <div data-reveal="pop" className="ink relative grid items-center gap-10 overflow-hidden rounded-[2rem] bg-accent px-6 py-12 text-center md:grid-cols-[1fr_1.2fr] md:px-10 md:text-left">
             <div className="sunburst absolute -inset-[30%] opacity-40" />
+            <img src={moon} alt="Gold AstroCat planting a coin flag on a golden moon" loading="lazy" width={1024} height={1024} className="ink relative mx-auto aspect-square w-full max-w-xs -rotate-2 rounded-3xl object-cover md:max-w-none" />
             <div className="relative">
               <h2 className="font-display text-5xl md:text-6xl">Ready for liftoff?</h2>
-              <p className="mx-auto mt-3 max-w-lg text-lg">Grab your $ASTRO before the rocket leaves orbit.</p>
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <p className="mt-3 max-w-lg text-lg">Grab your $ASTRO before the rocket leaves orbit.</p>
+              <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
                 <a href={PUMP_URL} target="_blank" rel="noreferrer" className="ink pop flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-display text-lg text-primary-foreground"><PumpPill /> Buy $ASTRO</a>
                 <a href="#how-to-buy" className="ink pop rounded-full bg-card px-7 py-3 font-display text-lg">How to buy</a>
               </div>
@@ -294,6 +301,7 @@ function Index() {
         </section>
 
         <footer className="border-t-[3px] border-foreground bg-foreground px-6 py-12 text-center text-sm text-background">
+          <img src="/favicon.png?v=astrocoin" alt="AstroCat Coin" width={64} height={64} loading="lazy" className="mx-auto mb-3 h-16 w-16 rounded-full" />
           <p className="font-display text-3xl text-sun">ASTROCAT</p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-6">
             <a href={X_URL} target="_blank" rel="noreferrer" className="hover:text-sun">Follow @AstroCatCoinSol on 𝕏</a>
