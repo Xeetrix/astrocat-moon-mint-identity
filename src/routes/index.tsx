@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import heroAsset from "@/assets/astrocat-coin-hero.webp.asset.json";
+import hero from "@/assets/astrocat-coin-hero.webp";
 import rocket from "@/assets/astrocat-rocket.jpg";
 import moon from "@/assets/astrocat-moon.jpg";
 
-const hero = heroAsset.url;
 import { useEffect, useState, type CSSProperties } from "react";
 import { CaptionStudio } from "@/components/CaptionStudio";
 
