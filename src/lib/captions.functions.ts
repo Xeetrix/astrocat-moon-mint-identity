@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { generateResponse, GatewayError } from "@lovable.dev/ai-gateway";
 
-const CA = "AxSMh6cRzWATTfHyLwzFqht7j9tP4umzV544nMipCoin";
+const CA = "CiK6YjKq2FEVMJaiiK5EY7kwNug3qcNsA36sPLfnpump";
 
 export type Caption = { platform: string; text: string };
 

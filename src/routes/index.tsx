@@ -6,7 +6,7 @@ import moon from "@/assets/astrocat-moon.jpg";
 import { useEffect, useState, type CSSProperties } from "react";
 import { CaptionStudio } from "@/components/CaptionStudio";
 
-const CA = "AxSMh6cRzWATTfHyLwzFqht7j9tP4umzV544nMipCoin";
+const CA = "CiK6YjKq2FEVMJaiiK5EY7kwNug3qcNsA36sPLfnpump";
 const X_URL = "https://x.com/AstroCatCoinSol";
 const PUMP_URL = `https://pump.fun/coin/${CA}`;
 
