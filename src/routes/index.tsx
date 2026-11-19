@@ -5,6 +5,8 @@ import moon from "@/assets/astrocat-moon.jpg";
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { CaptionStudio } from "@/components/CaptionStudio";
+import { LiveChart } from "@/components/LiveChart";
+import { MemeMaker } from "@/components/MemeMaker";
 
 const CA = "CiK6YjKq2FEVMJaiiK5EY7kwNug3qcNsA36sPLfnpump";
 const X_URL = "https://x.com/AstroCatCoinSol";
@@ -187,6 +189,8 @@ function Index() {
               <a href="#story" className="hover:text-primary">Story</a>
               <a href="#how-to-buy" className="hover:text-primary">How to buy</a>
               <a href="#tokenomics" className="hover:text-primary">Tokenomics</a>
+              <a href="#chart" className="hover:text-primary">Chart</a>
+              <a href="#memes" className="hover:text-primary">Memes</a>
               <a href="#captions" className="hover:text-primary">Captions</a>
             </nav>
             <div className="flex items-center gap-3">
@@ -280,6 +284,10 @@ function Index() {
             ))}
           </div>
         </section>
+
+        <LiveChart />
+
+        <MemeMaker />
 
         <CaptionStudio />
 
