@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 
 const CA = "CiK6YjKq2FEVMJaiiK5EY7kwNug3qcNsA36sPLfnpump";
 const X_URL = "https://x.com/AstroCatCoinSol";
 const PUMP_URL = `https://pump.fun/coin/${CA}`;
 
-const faqs = [
+type FaqItem = { q: string; a: string; link?: { href: string; label: string } };
+
+const faqs: FaqItem[] = [
   {
     q: "What is AstroCat Coin?",
     a: "$ASTRO is a meme coin — a cat in a helmet on a gold coin, launched fair on pump.fun. No presale, no team allocation, no VC money. It exists because it's fun, and because a crew of cadets decided to row together.",
@@ -47,7 +49,7 @@ export function Faq() {
         <h2 className="mt-2 font-display text-5xl md:text-7xl">
           <span className="words">
             {["Frequently", "asked", "questions."].map((w, i) => (
-              <span key={i} style={{ ["--i" as string]: i } as React.CSSProperties}>
+              <span key={i} style={{ ["--i" as string]: i } as CSSProperties}>
                 {w}&nbsp;
               </span>
             ))}

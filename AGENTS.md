@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The meme wall's picture library (the `meme-wall` storage bucket) stays private and is shown through short-lived signed URLs: this workspace blocks public storage buckets, so a public bucket cannot be created here.

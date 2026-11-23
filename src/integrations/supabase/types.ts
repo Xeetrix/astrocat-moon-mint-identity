@@ -14,7 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      memes: {
+        Row: {
+          caption: string
+          created_at: string
+          handle: string
+          hidden: boolean
+          id: string
+          image_path: string
+        }
+        Insert: {
+          caption?: string
+          created_at?: string
+          handle: string
+          hidden?: boolean
+          id?: string
+          image_path: string
+        }
+        Update: {
+          caption?: string
+          created_at?: string
+          handle?: string
+          hidden?: boolean
+          id?: string
+          image_path?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

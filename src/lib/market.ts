@@ -35,8 +35,8 @@ export function pickStats(payload: unknown): MarketStats | null {
   for (const raw of pairs) {
     if (!raw || typeof raw !== "object") continue;
     const p = raw as Record<string, unknown>;
-    if (num(p.priceUsd) === null) continue;
-    const liq = num((p.liquidity as { usd?: unknown } | undefined)?.usd) ?? 0;
+    if (num(p["priceUsd"]) === null) continue;
+    const liq = num((p["liquidity"] as { usd?: unknown } | undefined)?.usd) ?? 0;
     if (liq > bestLiq) {
       bestLiq = liq;
       best = p;
@@ -44,24 +44,24 @@ export function pickStats(payload: unknown): MarketStats | null {
   }
   if (!best) return null;
 
-  const vol = (best.volume ?? {}) as Record<string, unknown>;
-  const chg = (best.priceChange ?? {}) as Record<string, unknown>;
-  const txns = ((best.txns ?? {}) as Record<string, unknown>).h24 as Record<string, unknown> | undefined;
-  const liq = (best.liquidity ?? {}) as Record<string, unknown>;
+  const vol = (best["volume"] ?? {}) as Record<string, unknown>;
+  const chg = (best["priceChange"] ?? {}) as Record<string, unknown>;
+  const txns = ((best["txns"] ?? {}) as Record<string, unknown>)["h24"] as Record<string, unknown> | undefined;
+  const liq = (best["liquidity"] ?? {}) as Record<string, unknown>;
 
   return {
-    priceUsd: num(best.priceUsd)!,
-    marketCap: num(best.marketCap) ?? num(best.fdv),
-    fdv: num(best.fdv),
-    volume24h: num(vol.h24),
-    change24h: num(chg.h24),
-    change1h: num(chg.h1),
-    liquidityUsd: num(liq.usd),
-    buys24h: num(txns?.buys),
-    sells24h: num(txns?.sells),
-    pairCreatedAt: num(best.pairCreatedAt),
-    dexId: typeof best.dexId === "string" ? best.dexId : null,
-    url: typeof best.url === "string" ? best.url : null,
+    priceUsd: num(best["priceUsd"])!,
+    marketCap: num(best["marketCap"]) ?? num(best["fdv"]),
+    fdv: num(best["fdv"]),
+    volume24h: num(vol["h24"]),
+    change24h: num(chg["h24"]),
+    change1h: num(chg["h1"]),
+    liquidityUsd: num(liq["usd"]),
+    buys24h: num(txns?.["buys"]),
+    sells24h: num(txns?.["sells"]),
+    pairCreatedAt: num(best["pairCreatedAt"]),
+    dexId: typeof best["dexId"] === "string" ? best["dexId"] : null,
+    url: typeof best["url"] === "string" ? best["url"] : null,
   };
 }
 

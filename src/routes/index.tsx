@@ -5,8 +5,12 @@ import moon from "@/assets/astrocat-moon.jpg";
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { CaptionStudio } from "@/components/CaptionStudio";
+import { Faq } from "@/components/Faq";
 import { LiveChart } from "@/components/LiveChart";
+import { LiveStats } from "@/components/LiveStats";
 import { MemeMaker } from "@/components/MemeMaker";
+import { MemeWall } from "@/components/MemeWall";
+import { Roadmap } from "@/components/Roadmap";
 
 const CA = "CiK6YjKq2FEVMJaiiK5EY7kwNug3qcNsA36sPLfnpump";
 const X_URL = "https://x.com/AstroCatCoinSol";
@@ -42,6 +46,27 @@ function CopyCA({ className = "" }: { className?: string }) {
       <button onClick={() => copy(CA)} className="ink-sm pop rounded-full bg-primary px-5 py-2 font-display text-primary-foreground">
         {copied ? "Copied ✓" : "Copy"}
       </button>
+    </div>
+  );
+}
+
+function MobileBuyBar() {
+  const { copied, copy } = useCopy();
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t-[3px] border-foreground bg-background/95 px-4 py-3 backdrop-blur md:hidden">
+      <div className="flex items-center gap-3">
+        <button onClick={() => copy(CA)} className="ink-sm pop flex-none rounded-full bg-card px-4 py-2.5 font-display text-sm">
+          {copied ? "CA ✓" : "Copy CA"}
+        </button>
+        <a
+          href={PUMP_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="ink pop flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 font-display text-primary-foreground"
+        >
+          <PumpPill className="h-5 w-5" /> Buy $ASTRO
+        </a>
+      </div>
     </div>
   );
 }
@@ -189,9 +214,12 @@ function Index() {
               <a href="#story" className="hover:text-primary">Story</a>
               <a href="#how-to-buy" className="hover:text-primary">How to buy</a>
               <a href="#tokenomics" className="hover:text-primary">Tokenomics</a>
+              <a href="#roadmap" className="hover:text-primary">Roadmap</a>
               <a href="#chart" className="hover:text-primary">Chart</a>
               <a href="#memes" className="hover:text-primary">Memes</a>
+              <a href="#wall" className="hover:text-primary">Wall</a>
               <a href="#captions" className="hover:text-primary">Captions</a>
+              <a href="#faq" className="hover:text-primary">FAQ</a>
             </nav>
             <div className="flex items-center gap-3">
               <a href={X_URL} target="_blank" rel="noreferrer" aria-label="AstroCat on X" className="ink-sm pop rounded-full bg-card px-3 py-1.5 font-display">𝕏</a>
@@ -232,6 +260,8 @@ function Index() {
         </section>
 
         <Marquee />
+
+        <LiveStats />
 
         {/* WELCOME */}
         <section className="mx-auto max-w-4xl px-6 py-20 text-center md:py-28">
@@ -285,11 +315,17 @@ function Index() {
           </div>
         </section>
 
+        <Roadmap />
+
         <LiveChart />
 
         <MemeMaker />
 
+        <MemeWall />
+
         <CaptionStudio />
+
+        <Faq />
 
         {/* FINAL CTA */}
         <section className="mx-auto max-w-5xl px-6 pb-24">
@@ -307,7 +343,7 @@ function Index() {
           </div>
         </section>
 
-        <footer className="border-t-[3px] border-foreground bg-foreground px-6 py-12 text-center text-sm text-background">
+        <footer className="border-t-[3px] border-foreground bg-foreground px-6 pb-28 pt-12 text-center text-sm text-background md:pb-12">
           <img src="/favicon.png?v=astrocoin" alt="AstroCat Coin" width={64} height={64} loading="lazy" className="mx-auto mb-3 h-16 w-16 rounded-full" />
           <p className="font-display text-3xl text-sun">ASTROCAT</p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-6">
@@ -317,6 +353,8 @@ function Index() {
           <p className="mx-auto mt-6 max-w-xl opacity-70">$ASTRO is a meme coin with no intrinsic value or expectation of financial return. Not financial advice. © 2026 AstroCat Coin.</p>
         </footer>
       </div>
+
+      <MobileBuyBar />
     </main>
   );
 }
