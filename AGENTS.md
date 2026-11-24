@@ -31,4 +31,6 @@ use the editor.
 
 ## Project rules
 
+- Discover Solana wallets with Wallet Standard only after hydration; connection requests require a user click and never request signatures or transactions.
+
 - The meme wall's picture library (the `meme-wall` storage bucket) stays private and is shown through short-lived signed URLs: this workspace blocks public storage buckets, so a public bucket cannot be created here.

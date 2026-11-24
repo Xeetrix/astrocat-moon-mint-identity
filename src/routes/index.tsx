@@ -11,6 +11,7 @@ import { LiveStats } from "@/components/LiveStats";
 import { MemeMaker } from "@/components/MemeMaker";
 import { MemeWall } from "@/components/MemeWall";
 import { Roadmap } from "@/components/Roadmap";
+import { ConnectWallet } from "@/components/ConnectWallet";
 
 const CA = "CiK6YjKq2FEVMJaiiK5EY7kwNug3qcNsA36sPLfnpump";
 const X_URL = "https://x.com/AstroCatCoinSol";
@@ -205,12 +206,12 @@ function Index() {
 
       <div className="relative z-10">
         <header className="sticky top-0 z-40 border-b-[3px] border-foreground bg-background/90 backdrop-blur">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
-            <a href="#top" className="flex items-center gap-2 font-display text-2xl text-primary [-webkit-text-stroke:1.5px_var(--foreground)]">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6">
+            <a href="#top" className="flex items-center gap-2 font-display text-xl text-primary sm:text-2xl [-webkit-text-stroke:1.5px_var(--foreground)]">
               <img src="/favicon.png?v=astrocoin" alt="" width={36} height={36} className="ink-sm h-9 w-9 rounded-full" />
               ASTROCAT
             </a>
-            <nav className="hidden items-center gap-6 font-medium md:flex">
+            <nav className="order-last hidden w-full flex-wrap items-center justify-center gap-5 pt-2 font-medium xl:flex">
               <a href="#story" className="hover:text-primary">Story</a>
               <a href="#how-to-buy" className="hover:text-primary">How to buy</a>
               <a href="#tokenomics" className="hover:text-primary">Tokenomics</a>
@@ -221,8 +222,9 @@ function Index() {
               <a href="#captions" className="hover:text-primary">Captions</a>
               <a href="#faq" className="hover:text-primary">FAQ</a>
             </nav>
-            <div className="flex items-center gap-3">
-              <a href={X_URL} target="_blank" rel="noreferrer" aria-label="AstroCat on X" className="ink-sm pop rounded-full bg-card px-3 py-1.5 font-display">𝕏</a>
+            <div className="flex items-center gap-2 sm:gap-3">
+              <ConnectWallet />
+              <a href={X_URL} target="_blank" rel="noreferrer" aria-label="AstroCat on X" className="ink-sm pop hidden rounded-full bg-card px-3 py-1.5 font-display sm:block">𝕏</a>
               <a href={PUMP_URL} target="_blank" rel="noreferrer" className="ink-sm pop flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 font-display text-primary-foreground">
                 <PumpPill className="h-5 w-5" /> <span className="hidden sm:inline">Buy</span> $ASTRO
               </a>
