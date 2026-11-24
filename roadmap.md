@@ -6,3 +6,6 @@
 - [x] Roadmap section
 - [x] Sticky buy bar on phones
 - [x] Meme wall of fame (visitors upload memes, public gallery)
+- [ ] Polish page hierarchy, navigation, and phone layouts
+- [ ] Fix copy feedback, delayed content reveals, and meme export reliability
+- [ ] Verify the site’s interactive tools and document external-service limitations

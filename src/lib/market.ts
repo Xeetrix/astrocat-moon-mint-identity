@@ -27,7 +27,7 @@ const num = (v: unknown): number | null => {
  * the one whose price the market actually trusts, so that's the pair we show.
  */
 export function pickStats(payload: unknown): MarketStats | null {
-  const pairs = (payload as { pairs?: unknown })?.pairs;
+  const pairs = Array.isArray(payload) ? payload : (payload as { pairs?: unknown })?.pairs;
   if (!Array.isArray(pairs) || pairs.length === 0) return null;
 
   let best: Record<string, unknown> | null = null;
@@ -48,9 +48,11 @@ export function pickStats(payload: unknown): MarketStats | null {
   const chg = (best["priceChange"] ?? {}) as Record<string, unknown>;
   const txns = ((best["txns"] ?? {}) as Record<string, unknown>)["h24"] as Record<string, unknown> | undefined;
   const liq = (best["liquidity"] ?? {}) as Record<string, unknown>;
+  const priceUsd = num(best["priceUsd"]);
+  if (priceUsd === null) return null;
 
   return {
-    priceUsd: num(best["priceUsd"])!,
+    priceUsd,
     marketCap: num(best["marketCap"]) ?? num(best["fdv"]),
     fdv: num(best["fdv"]),
     volume24h: num(vol["h24"]),

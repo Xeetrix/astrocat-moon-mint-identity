@@ -16,6 +16,11 @@ const pair = (over: Record<string, unknown>) => ({
 });
 
 describe("pickStats", () => {
+  it("reads the token-pairs endpoint's array response", () => {
+    const stats = pickStats([pair({ priceUsd: "0.0000412", liquidity: { usd: 12000 } })]);
+    expect(stats?.priceUsd).toBe(0.0000412);
+    expect(stats?.liquidityUsd).toBe(12000);
+  });
   it("returns null when the coin has no pairs yet", () => {
     expect(pickStats({ pairs: null })).toBeNull();
     expect(pickStats({ pairs: [] })).toBeNull();
