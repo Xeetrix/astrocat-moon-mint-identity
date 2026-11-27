@@ -3,11 +3,13 @@ import { useServerFn } from "@tanstack/react-start";
 import { getMarketStats } from "@/lib/market.functions";
 import { formatCount, formatPct, formatPrice, formatUsd } from "@/lib/market";
 
-const CA = "CiK6YjKq2FEVMJaiiK5EY7kwNug3qcNsA36sPLfnpump";
+import { CA } from "@/lib/project";
+import { Button } from "@/components/ui/button";
+import { RefreshCw } from "lucide-react";
 
 function Stat({ label, value, tone }: { label: string; value: string; tone?: "up" | "down" }) {
   return (
-    <div data-reveal="pop" className="ink pop rounded-2xl bg-card px-4 py-4 text-center">
+    <div data-reveal="" className="border-l border-border/20 px-4 py-4 text-center">
       <p className="font-display text-xs uppercase tracking-widest text-muted-foreground">{label}</p>
       <p
         className={`mt-1 font-display text-2xl md:text-3xl ${
@@ -22,7 +24,7 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: "up
 
 export function LiveStats() {
   const fetchStats = useServerFn(getMarketStats);
-  const { data, isPending } = useQuery({
+  const { data, isPending, isError, isFetching, refetch } = useQuery({
     queryKey: ["market-stats", CA],
     queryFn: () => fetchStats(),
     refetchInterval: 30_000,
@@ -61,12 +63,12 @@ export function LiveStats() {
           </p>
         </>
       ) : (
-        <div data-reveal="pop" className="ink mx-auto mt-6 max-w-xl rounded-2xl bg-card px-6 py-5 text-center">
-          <p className="font-display text-xl">Numbers are warming up 🚀</p>
+        <div data-reveal="" className="mx-auto mt-6 max-w-xl border-y border-border/20 px-6 py-5 text-center">
+          <p className="font-display text-xl">{isError || data?.error ? "Price feed unavailable" : "Awaiting market data"}</p>
           <p className="mt-2 text-muted-foreground">
-            $ASTRO hasn't been picked up by the price feed yet. The moment trading shows up, your live price,
-            market cap and volume appear right here — no site update needed.
+            {isError || data?.error ? "We couldn’t reach DEX Screener. No estimated prices are shown." : "No trading pair is available from DEX Screener yet."}
           </p>
+          <Button variant="ghost" disabled={isFetching} onClick={() => void refetch()} className="mt-2"><RefreshCw className={isFetching ? "animate-spin" : ""} />Refresh feed</Button>
         </div>
       )}
     </section>

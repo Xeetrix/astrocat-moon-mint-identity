@@ -9,15 +9,15 @@ const phases = [
   {
     tag: "Now",
     title: "Crew building",
-    body: "X account active, daily posts and meme contests, DEX Screener page claimed, GeckoTerminal and CoinGecko listings filed.",
+    body: "Grow the community on X, share original memes, and prepare applications for token directories.",
     state: "now" as const,
     c: "bg-primary text-primary-foreground",
   },
   {
-    tag: "Next",
+    tag: "Live",
     title: "Tools & toys",
-    body: "Meme wall of fame, live holder stats, referral invites, a community-run treasury vote for the first big spend.",
-    state: "next" as const,
+    body: "Meme maker, community gallery, market chart, and caption studio are available on the site.",
+    state: "done" as const,
     c: "bg-sun text-foreground",
   },
   {
@@ -44,7 +44,7 @@ export function Roadmap() {
         <p className="font-display text-lg uppercase tracking-widest text-primary">Flight plan</p>
         <h2 className="mt-2 font-display text-5xl md:text-7xl">Roadmap</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-          Four stages from launch pad to orbit. No dates, no fake deadlines — just the order we're rowing in.
+          Our mission so far, and the direction ahead. Future milestones are goals, not guarantees.
         </p>
       </div>
 

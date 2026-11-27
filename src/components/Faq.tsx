@@ -1,15 +1,13 @@
-import { useState, type CSSProperties } from "react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { CA, X_URL, PUMP_URL } from "@/lib/project";
 
-const CA = "CiK6YjKq2FEVMJaiiK5EY7kwNug3qcNsA36sPLfnpump";
-const X_URL = "https://x.com/AstroCatCoinSol";
-const PUMP_URL = `https://pump.fun/coin/${CA}`;
 
 type FaqItem = { q: string; a: string; link?: { href: string; label: string } };
 
 const faqs: FaqItem[] = [
   {
     q: "What is AstroCat Coin?",
-    a: "$ASTRO is a meme coin — a cat in a helmet on a gold coin, launched fair on pump.fun. No presale, no team allocation, no VC money. It exists because it's fun, and because a crew of cadets decided to row together.",
+    a: "$ASTRO is a cat-astronaut meme coin on Solana, launched on pump.fun. The project brings together gold coin artwork, community memes, and a crew of AstroCat fans.",
   },
   {
     q: "Where can I buy $ASTRO?",
@@ -18,12 +16,12 @@ const faqs: FaqItem[] = [
   },
   {
     q: "What is the contract address?",
-    a: `CiK6YjKq2FEVMJaiiK5EY7kwNug3qcNsA36sPLfnpump — always copy it from this site or the official X account. Anyone who sends you a different address is trying to scam you.`,
+    a: `${CA} — verify the full address against this site and the official X account before trading.`,
     link: { href: X_URL, label: "Official 𝕏 account ↗" },
   },
   {
     q: "Is there a buy or sell tax?",
-    a: "No. 0% tax on buys and sells. What you send is what you get, minus the normal network fee Solana charges.",
+    a: "The token is advertised with 0% token transfer tax. Network fees, trading platform fees, price impact and slippage can still apply. Review the quoted total in your wallet before confirming a trade.",
   },
   {
     q: "Can I sell whenever I want?",
@@ -40,65 +38,25 @@ const faqs: FaqItem[] = [
 ];
 
 export function Faq() {
-  const [open, setOpen] = useState<number | null>(0);
 
   return (
     <section id="faq" className="mx-auto max-w-4xl px-6 py-16 md:py-24">
       <div data-reveal="words" className="text-center">
         <p className="font-display text-lg uppercase tracking-widest text-primary">Flight manual</p>
         <h2 className="mt-2 font-display text-5xl md:text-7xl">
-          <span className="words">
-            {["Frequently", "asked", "questions."].map((w, i) => (
-              <span key={i} style={{ ["--i" as string]: i } as CSSProperties}>
-                {w}&nbsp;
-              </span>
-            ))}
-          </span>
+          Frequently asked questions.
         </h2>
       </div>
 
-      <div className="mt-10 flex flex-col gap-4">
-        {faqs.map((f, i) => {
-          const isOpen = open === i;
-          return (
-            <div key={f.q} data-reveal="" style={{ ["--d" as string]: `${i * 0.06}s` }} className="ink rounded-2xl bg-card">
-              <button
-                onClick={() => setOpen(isOpen ? null : i)}
-                aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-lg md:text-xl"
-              >
-                <span>{f.q}</span>
-                <span
-                  aria-hidden
-                  className={`ink-sm flex h-8 w-8 flex-none items-center justify-center rounded-full bg-sun font-display text-xl transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}
-                >
-                  +
-                </span>
-              </button>
-              <div
-                className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
-                style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
-              >
-                <div className="overflow-hidden">
-                  <p className="px-5 pb-4 text-muted-foreground">{f.a}</p>
-                  {f.link && (
-                    <p className="px-5 pb-5">
-                      <a
-                        href={f.link.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="ink-sm pop inline-block rounded-full bg-background px-4 py-1.5 font-display text-sm"
-                      >
-                        {f.link.label}
-                      </a>
-                    </p>
-                  )}
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      <Accordion type="single" collapsible defaultValue="faq-0" className="mt-10">
+        {faqs.map((f, i) => <AccordionItem key={f.q} value={`faq-${i}`} className="border-border/20">
+          <AccordionTrigger className="gap-4 py-5 text-base font-medium">{f.q}</AccordionTrigger>
+          <AccordionContent className="text-base text-muted-foreground">
+            <p className="break-words">{f.a}</p>
+            {f.link && <a href={f.link.href} target="_blank" rel="noreferrer" className="mt-3 inline-block font-medium text-primary underline underline-offset-4">{f.link.label}</a>}
+          </AccordionContent>
+        </AccordionItem>)}
+      </Accordion>
     </section>
   );
 }

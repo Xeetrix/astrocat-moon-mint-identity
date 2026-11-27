@@ -3,6 +3,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useHydrated } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { validatePost } from "@/lib/wall";
+import { Button } from "@/components/ui/button";
+import { Upload, RefreshCw, ImagePlus } from "lucide-react";
 
 const BUCKET = "meme-wall";
 
@@ -20,7 +22,8 @@ async function loadWall(): Promise<WallMeme[]> {
   if (rows.length === 0) return [];
 
   const paths = rows.map((r) => r.image_path);
-  const { data: signed } = await supabase.storage.from(BUCKET).createSignedUrls(paths, 3600);
+  const { data: signed, error: signingError } = await supabase.storage.from(BUCKET).createSignedUrls(paths, 3600);
+  if (signingError) throw new Error("Pictures couldn’t load. Please refresh the gallery.");
   const byPath = new Map<string, string>();
   (signed ?? []).forEach((s, i) => {
     const url = s?.signedUrl;
@@ -29,14 +32,16 @@ async function loadWall(): Promise<WallMeme[]> {
   });
 
   return rows
-    .filter((r) => byPath.has(r.image_path))
-    .map((r) => ({
+    .flatMap((r) => {
+      const url = byPath.get(r.image_path);
+      if (!url) return [];
+      return [{
       id: r.id,
       handle: r.handle,
       caption: r.caption,
-      url: byPath.get(r.image_path)!,
+      url,
       createdAt: new Date(r.created_at).getTime(),
-    }));
+    }]; });
 }
 
 /** Keeps the wall light: every picture is resized down before it is stored. */
@@ -77,7 +82,7 @@ export function MemeWall() {
   const [note, setNote] = useState<string>();
   const [done, setDone] = useState(false);
 
-  const { data, isPending, isError } = useQuery({
+  const { data, isPending, isError, refetch, isFetching } = useQuery({
     queryKey: ["meme-wall"],
     queryFn: loadWall,
     enabled: hydrated,
@@ -120,12 +125,12 @@ export function MemeWall() {
         <p className="font-display text-lg uppercase tracking-widest text-primary">Crew gallery</p>
         <h2 className="mt-2 font-display text-5xl md:text-7xl">Meme wall of fame</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-          Made a $ASTRO meme? Put it on the wall. Everyone visiting the site sees it.
+          Made by the crew. For the crew.
         </p>
       </div>
 
       <div className="mt-10 grid gap-8 md:grid-cols-[1fr_1.4fr]">
-        <div data-reveal="left" className="ink self-start rounded-3xl bg-card p-6">
+        <div data-reveal="left" className="min-w-0 self-start py-2 md:pr-6">
           <h3 className="font-display text-2xl">Post yours</h3>
           <label className="mt-4 block font-display text-sm uppercase tracking-widest text-muted-foreground">
             Picture
@@ -158,18 +163,18 @@ export function MemeWall() {
             />
           </label>
 
-          <button
+          <Button
             onClick={post}
             disabled={busy}
-            className="ink pop mt-5 w-full rounded-full bg-primary px-6 py-3 font-display text-lg text-primary-foreground disabled:opacity-60"
+            className="mt-5 h-12 w-full rounded-full px-6"
           >
-            {busy ? "Posting…" : "Post to the wall ✦"}
-          </button>
+            <Upload />{busy ? "Posting…" : "Post to the wall"}
+          </Button>
 
-          {note && <p className="mt-3 text-sm text-destructive">{note}</p>}
-          {done && <p className="mt-3 text-sm text-pump">It's up! Refresh the wall and there it is. 🐾</p>}
+          {note && <p role="alert" className="mt-3 text-sm text-destructive">{note}</p>}
+          {done && <p role="status" className="mt-3 text-sm text-foreground">Your meme is on the wall.</p>}
           <p className="mt-3 text-xs text-muted-foreground">
-            Pictures are resized to 900px and kept under 2MB. Keep it fun — no mean or illegal stuff.
+            PNG, JPG or WebP · up to 8MB. Keep it friendly and original.
           </p>
         </div>
 
@@ -179,13 +184,16 @@ export function MemeWall() {
           ) : isError ? (
             <div className="ink rounded-2xl bg-card px-5 py-4 text-center">
               The wall is having a moment. Try again in a second.
+              <Button variant="outline" disabled={isFetching} onClick={() => void refetch()} className="mx-auto mt-3 flex"><RefreshCw />Refresh wall</Button>
             </div>
           ) : memes.length === 0 ? (
-            <div className="ink flex h-full flex-col items-center justify-center rounded-3xl bg-card px-6 py-12 text-center">
-              <p className="font-display text-3xl">Empty wall 🚀</p>
+            <div className="flex h-full flex-col items-center justify-center border-y border-border/20 px-6 py-12 text-center">
+              <ImagePlus className="mb-4 h-10 w-10 text-accent" />
+              <p className="font-display text-3xl">Your mission starts here.</p>
               <p className="mt-2 max-w-sm text-muted-foreground">
-                Be the first cadet on it. Make a meme in the maker below, or upload one on the left.
+                The wall is waiting for its first meme.
               </p>
+              <Button asChild variant="outline" className="mt-5 rounded-full"><a href="#memes">Make a meme</a></Button>
             </div>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2">
@@ -197,8 +205,8 @@ export function MemeWall() {
                 >
                   <img src={m.url} alt={`$ASTRO meme by ${m.handle}`} loading="lazy" className="aspect-square w-full object-cover" />
                   <figcaption className="border-t-[3px] border-foreground px-4 py-3">
-                    <p className="font-display text-lg leading-tight">{m.handle}</p>
-                    {m.caption && <p className="mt-1 text-sm text-muted-foreground">{m.caption}</p>}
+                    <p className="break-words font-display text-lg leading-tight">{m.handle}</p>
+                    {m.caption && <p className="mt-1 break-words text-sm text-muted-foreground">{m.caption}</p>}
                     <p className="mt-1 text-xs text-muted-foreground">{ago(m.createdAt)}</p>
                   </figcaption>
                 </figure>

@@ -31,6 +31,10 @@ use the editor.
 
 ## Project rules
 
+- Keep official links and section navigation in the browser-safe project module so all visitor touchpoints use the same destinations.
+- Use the shared clipboard hook for copy actions so success is shown only after the clipboard accepts the text.
+- Observe dynamically inserted reveal elements as well as initial content so delayed market data and galleries never remain invisible.
+
 - Discover Solana wallets with Wallet Standard only after hydration; connection requests require a user click and never request signatures or transactions.
 
 - The meme wall's picture library (the `meme-wall` storage bucket) stays private and is shown through short-lived signed URLs: this workspace blocks public storage buckets, so a public bucket cannot be created here.

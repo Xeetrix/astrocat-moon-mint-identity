@@ -9,3 +9,4 @@
 - [ ] Polish page hierarchy, navigation, and phone layouts
 - [ ] Fix copy feedback, delayed content reveals, and meme export reliability
 - [ ] Verify the site’s interactive tools and document external-service limitations
+- [ ] Review wearesisyphus.fun and adapt suitable design details to AstroCat

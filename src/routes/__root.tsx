@@ -83,12 +83,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "AstroCat Coin" },
       { name: "description", content: "AstroCat Coin ($ASTRO) meme coin" },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "AstroCat Coin" },
       { property: "og:title", content: "AstroCat Coin" },
       { property: "og:description", content: "AstroCat Coin ($ASTRO) meme coin" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@AstroCatCoinSol" },
     ],
     links: [
       {

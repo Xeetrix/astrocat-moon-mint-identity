@@ -74,11 +74,11 @@ export function ConnectWallet() {
 
   return (
     <Dialog open={open} onOpenChange={(value) => { if (!busy) { setOpen(value); setError(""); } }}>
-      <Button variant="outline" className="ink-sm pop h-10 shrink-0 rounded-full bg-accent px-3 font-display text-accent-foreground hover:bg-accent/90" aria-label={account ? "Connected wallet" : "Connect Wallet"} onClick={() => setOpen(true)}>
+      <Button variant="outline" className="h-10 shrink-0 rounded-full border-border/20 bg-accent px-3 text-sm font-medium text-accent-foreground hover:bg-accent/90" aria-label={account ? "Connected wallet" : "Connect Wallet"} title={account ? "Connected wallet" : "Connect Wallet"} onClick={() => setOpen(true)}>
         <WalletIcon />
-        {account ? <span>{account.address.slice(0, 4)}…{account.address.slice(-4)}</span> : <span className="hidden sm:inline">Connect Wallet</span>}
+        {account ? <span>{account.address.slice(0, 4)}…{account.address.slice(-4)}</span> : <span className="hidden min-[380px]:inline">Connect Wallet</span>}
       </Button>
-      <DialogContent className="ink w-[calc(100%-2rem)] max-w-sm rounded-lg bg-card">
+      <DialogContent className="w-[calc(100%-2rem)] max-w-sm rounded-lg border-border/20 bg-card">
         <DialogHeader>
           <DialogTitle className="font-display text-3xl">{account ? "Your wallet" : "Connect Wallet"}</DialogTitle>
           <DialogDescription>{account ? selected?.name : "Solana"}</DialogDescription>
