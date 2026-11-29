@@ -1,109 +1,141 @@
 import { createFileRoute } from "@tanstack/react-router";
-import spaceScene from "@/assets/astrocat-space-wide.png";
-import rocket from "@/assets/astrocat-rocket.jpg";
-import moon from "@/assets/astrocat-moon.jpg";
-
 import { useEffect, type CSSProperties } from "react";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useCopy } from "@/hooks/use-copy";
-import { SiteHeader } from "@/components/SiteHeader";
+import { ArrowUpRight, Check, Copy, ShieldAlert, ShieldCheck } from "lucide-react";
+import spaceScene from "@/assets/astrocat-space-wide.png";
+import moon from "@/assets/astrocat-moon.jpg";
+import orbitPortrait from "@/assets/images/astrocat_orbit_portrait_1795968868419.jpg";
+import { AstroCatAcademy } from "@/components/AstroCatAcademy";
 import { CaptionStudio } from "@/components/CaptionStudio";
+import { ConnectWallet } from "@/components/ConnectWallet";
 import { Faq } from "@/components/Faq";
 import { LiveChart } from "@/components/LiveChart";
 import { LiveStats } from "@/components/LiveStats";
 import { MemeMaker } from "@/components/MemeMaker";
 import { MemeWall } from "@/components/MemeWall";
 import { Roadmap } from "@/components/Roadmap";
-import { CA, X_URL, PUMP_URL } from "@/lib/project";
+import { SiteHeader } from "@/components/SiteHeader";
+import { Button } from "@/components/ui/button";
+import { useCopy } from "@/hooks/use-copy";
+import {
+  CA,
+  DEXSCREENER_URL,
+  PHANTOM_URL,
+  PUMP_URL,
+  SOLFLARE_URL,
+  SOLSCAN_URL,
+  X_URL,
+} from "@/lib/project";
 
-const d = (s: number) => ({ ["--d" as string]: `${s}s` }) as CSSProperties;
+const delay = (s: number) => ({ ["--d" as string]: `${s}s` }) as CSSProperties;
 
-function PumpPill({ className = "h-6 w-6" }: { className?: string }) {
+function VerifiedContractBar() {
+  const { copied, error, copy } = useCopy();
+
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-label="pump.fun">
-      <g transform="rotate(-45 32 32)">
-        <rect x="6" y="20" width="52" height="24" rx="12" fill="var(--pump)" />
-        <path d="M32 20h14a12 12 0 0 1 0 24H32z" fill="var(--card)" />
-        <rect x="6" y="20" width="52" height="24" rx="12" fill="none" stroke="var(--foreground)" strokeWidth="4" />
-        <line x1="32" y1="20" x2="32" y2="44" stroke="var(--foreground)" strokeWidth="4" />
-      </g>
-    </svg>
+    <div
+      className="hero-in mt-8 rounded-xl border border-gold/25 bg-card/85 p-4 backdrop-blur-md md:p-5"
+      style={delay(0.32)}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className="inline-flex items-center gap-1.5 font-semibold text-gold">
+          <ShieldCheck className="h-4 w-4" />
+          Verified Solana Contract Address (CA)
+        </span>
+        <a
+          href={SOLSCAN_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+        >
+          Inspect on Solscan <ArrowUpRight className="h-3.5 w-3.5" />
+        </a>
+      </div>
+
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <code className="font-mono-tabular min-w-0 flex-1 break-all rounded-lg border border-border bg-background/90 px-3.5 py-2.5 text-xs text-foreground sm:text-sm">
+          {CA}
+        </code>
+        <Button
+          onClick={() => void copy(CA)}
+          variant="outline"
+          className="h-10 shrink-0 whitespace-nowrap rounded-lg border-gold/40 bg-background px-4 text-sm font-medium text-foreground hover:bg-gold hover:text-gold-foreground"
+        >
+          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+          {copied ? "CA Copied" : "Copy CA"}
+        </Button>
+      </div>
+
+      <div className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+        <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
+        <p>
+          Anti-scam check: verify <span className="font-mono-tabular text-foreground">CiK6</span> at
+          the start and <span className="font-mono-tabular text-foreground">pump</span> at the end
+          before swapping. Admins will never DM you first.
+        </p>
+      </div>
+
+      <p role="status" className="mt-1 min-h-4 text-xs text-pump">
+        {error ? (
+          <span className="text-destructive">{error}</span>
+        ) : copied ? (
+          "Official contract copied to your clipboard."
+        ) : null}
+      </p>
+    </div>
   );
 }
 
-function CopyCA({ className = "" }: { className?: string }) {
+function StepCopyButton() {
   const { copied, error, copy } = useCopy();
+
   return (
-    <div className={className}>
-      <p className="mb-2 text-xs font-medium uppercase text-space-muted">Official contract · Solana</p>
-      <div className="flex items-center gap-3 border-y border-space-foreground/20 py-3">
-        <code className="min-w-0 flex-1 break-all text-xs leading-5 text-space-foreground sm:text-sm">{CA}</code>
-        <Button variant="ghost" size="icon" aria-label="Copy contract address" title="Copy contract address" onClick={() => void copy(CA)} className="shrink-0 text-space-foreground hover:bg-space-foreground/10 hover:text-space-foreground">{copied ? <Check /> : <Copy />}</Button>
-      </div>
-      <p role="status" className="mt-1 min-h-5 text-xs text-space-muted">{error || (copied ? "Contract address copied" : "")}</p>
+    <div className="mt-5">
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => void copy(CA)}
+        className="h-10 rounded-lg border-border bg-background px-4 text-sm hover:border-gold/50 hover:bg-accent"
+      >
+        {copied ? <Check className="h-4 w-4 text-pump" /> : <Copy className="h-4 w-4" />}
+        {copied ? "CA Copied" : "Copy verified CA"}
+      </Button>
+      {error && (
+        <p role="alert" className="mt-2 text-xs text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
 
 function MobileBuyBar() {
   const { copied, error, copy } = useCopy();
+
   return (
-    <div className="mobile-buy-bar fixed inset-x-0 bottom-0 z-40 border-t border-border/20 bg-card/95 px-4 py-3 backdrop-blur md:hidden">
-      <div className="flex items-center gap-3">
-        <Button variant="outline" onClick={() => void copy(CA)} className="h-11 flex-none rounded-full px-4 text-sm">
-          {copied ? <Check /> : <Copy />}{copied ? "Copied" : "Copy CA"}
-        </Button>
-        <Button asChild className="h-11 flex-1 rounded-full"><a
-          href={PUMP_URL}
-          target="_blank"
-          rel="noreferrer"
+    <div className="mobile-buy-bar fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 pt-2.5 backdrop-blur-md md:hidden">
+      <div className="flex items-center gap-2.5">
+        <Button
+          variant="outline"
+          onClick={() => void copy(CA)}
+          className="h-11 flex-none whitespace-nowrap rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground hover:bg-accent"
         >
-          <PumpPill className="h-5 w-5" /> Buy $ASTRO
-        </a></Button>
+          {copied ? <Check className="h-4 w-4 text-pump" /> : <Copy className="h-4 w-4" />}
+          {copied ? "Copied" : "Copy CA"}
+        </Button>
+        <Button
+          asChild
+          className="h-11 flex-1 whitespace-nowrap rounded-lg bg-gold text-sm font-semibold text-gold-foreground hover:bg-gold/90"
+        >
+          <a href={PUMP_URL} target="_blank" rel="noreferrer">
+            Buy $ASTRO <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </Button>
       </div>
-      {error && <p role="alert" className="mt-2 text-xs text-destructive">{error}</p>}
-    </div>
-  );
-}
-
-function Words({ text }: { text: string }) {
-  return (
-    <span className="words">
-      {text.split(" ").map((w, i) => (
-        <span key={i} style={{ ["--i" as string]: i } as CSSProperties}>{w}&nbsp;</span>
-      ))}
-    </span>
-  );
-}
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "AstroCat Coin ($ASTRO) — The Solana Cat Astronaut" },
-      { name: "description", content: "Meet AstroCat Coin ($ASTRO) on Solana. Find the official contract, explore market data, create memes and join the AstroCat community." },
-      { property: "og:title", content: "AstroCat Coin ($ASTRO) — One Paw at a Time" },
-      { property: "og:description", content: "The gold cat astronaut of Solana. Official contract, market chart, meme maker and community gallery." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@AstroCatCoinSol" },
-    ],
-  }),
-  component: Index,
-});
-
-const ticker = ["$ASTRO", "ON SOLANA", "LAUNCHED ON PUMP.FUN", "TO THE MOON", "ONE PAW AT A TIME"];
-
-function Marquee({ tone = "ink", reverse = false, tilt = "-rotate-2" }: { tone?: "ink" | "primary"; reverse?: boolean; tilt?: string }) {
-  const items = [...ticker, ...ticker, ...ticker];
-  const cls = tone === "ink" ? "bg-foreground text-sun" : "bg-primary text-primary-foreground";
-  return (
-    <div className={`relative z-10 -mx-4 overflow-hidden border-y-[3px] border-foreground py-3 ${cls} ${tilt}`}>
-      <div className={`${reverse ? "marquee-rev" : "marquee"} flex w-max gap-8 font-display text-xl uppercase md:text-2xl`}>
-        {[...items, ...items].map((t, i) => (
-          <span key={i} className="whitespace-nowrap">{t} <span className="ml-8">✦</span></span>
-        ))}
-      </div>
+      {error && (
+        <p role="alert" className="mt-1.5 text-xs text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -111,34 +143,40 @@ function Marquee({ tone = "ink", reverse = false, tilt = "-rotate-2" }: { tone?:
 function useScrollFx() {
   useEffect(() => {
     const root = document.documentElement;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.1, rootMargin: "0px 0px -6% 0px" },
     );
-    const observe = () => document.querySelectorAll("[data-reveal]:not(.in)").forEach((el) => io.observe(el));
+
+    const observe = () =>
+      document.querySelectorAll("[data-reveal]:not(.in)").forEach((el) => io.observe(el));
     observe();
+
+    // Observe dynamically inserted elements (delayed stats, meme wall uploads, generated captions)
     const mutations = new MutationObserver(observe);
     mutations.observe(document.body, { childList: true, subtree: true });
 
-    const par = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
     let raf = 0;
     const tick = () => {
       raf = 0;
       const max = root.scrollHeight - window.innerHeight;
       root.style.setProperty("--scroll", String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
-      if (reduce) return;
-      par.forEach((el) => {
-        const r = (el.parentElement ?? el).getBoundingClientRect();
-        const off = r.top + r.height / 2 - window.innerHeight / 2;
-        el.style.transform = `translate3d(0, ${(-off * Number(el.dataset["parallax"])).toFixed(1)}px, 0)`;
-      });
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
     tick();
+
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+
     return () => {
       io.disconnect();
       mutations.disconnect();
@@ -149,171 +187,392 @@ function useScrollFx() {
   }, []);
 }
 
-const steps = [
-  { t: "Get a wallet", b: "Download Phantom (or any Solana wallet) on your phone or browser.", link: { href: "https://phantom.app", label: "Get Phantom ↗" }, c: "bg-primary text-primary-foreground" },
-  { t: "Load up SOL", b: "Buy SOL inside your wallet, or send some from an exchange like Coinbase or Binance.", c: "bg-accent text-accent-foreground" },
-  { t: "Open pump.fun", b: "Go to the $ASTRO page on pump.fun and connect your wallet.", link: { href: PUMP_URL, label: "Open $ASTRO ↗" }, c: "bg-sun text-foreground" },
-  { t: "Swap for $ASTRO", b: "Choose how much SOL to spend, confirm the swap, and welcome aboard, cadet.", copy: true, c: "bg-foreground text-background" },
-];
+const BUY_STEPS = [
+  {
+    num: "01",
+    title: "Install a Solana wallet",
+    body: "Download Phantom or Solflare from their official domains on mobile or browser. Store your recovery phrase offline on paper.",
+    links: [
+      { href: PHANTOM_URL, label: "Phantom" },
+      { href: SOLFLARE_URL, label: "Solflare" },
+    ],
+  },
+  {
+    num: "02",
+    title: "Load your wallet with SOL",
+    body: "Purchase SOL directly inside your wallet or transfer SOL from an exchange. Leave at least 0.02 SOL for Solana network fees.",
+  },
+  {
+    num: "03",
+    title: "Verify the official CA",
+    body: "Never search by ticker name alone. Copy the verified $ASTRO contract address below and confirm CiK6…pump before trading.",
+    copy: true,
+  },
+  {
+    num: "04",
+    title: "Swap safely on pump.fun",
+    body: "Open the verified $ASTRO pair on pump.fun, review the quoted token amount and simulation in your wallet, and confirm your swap.",
+    links: [{ href: PUMP_URL, label: "Open $ASTRO on pump.fun" }],
+  },
+] as const;
 
-function StepCopy() {
-  const { copied, error, copy } = useCopy();
-  return (
-    <><Button variant="outline" onClick={() => void copy(CA)} className="mt-5 w-fit rounded-full bg-background text-foreground">
-      {copied ? <Check /> : <Copy />}{copied ? "CA copied" : "Copy CA"}
-    </Button>{error && <p role="alert" className="mt-2 text-xs text-destructive">{error}</p>}</>
-  );
-}
+const TOKENOMICS = [
+  { label: "Total fixed supply", value: "1,000,000,000", note: "1B $ASTRO · No inflation" },
+  { label: "Buy & sell tax", value: "0%", note: "Zero contract transfer tax" },
+  { label: "Launch structure", value: "Fair Launch", note: "Public pump.fun bonding curve" },
+  { label: "Network", value: "Solana", note: "Fast, low-fee SPL token" },
+] as const;
 
-function HowToBuy() {
-  return (
-    <section id="how-to-buy" className="relative mx-auto max-w-6xl px-6 py-16 md:py-24">
-      <div data-reveal="words" className="text-center">
-        <p className="font-display text-lg uppercase tracking-widest text-primary">Mission briefing</p>
-        <h2 className="mt-2 font-display text-5xl md:text-7xl"><Words text="How to buy $ASTRO" /></h2>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">Your first steps into the AstroCat crew.</p>
-      </div>
-      <div className="relative mt-14">
-        <div data-reveal="" className="pointer-events-none absolute left-[12%] right-[12%] top-10 hidden lg:block">
-          <div className="draw border-t-[3px] border-dashed border-foreground" />
-        </div>
-        <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <li key={s.t} data-reveal="" style={d(i * 0.12)} className="ink pop flex flex-col rounded-3xl bg-card p-6">
-              <span className={`ink-sm flex h-14 w-14 items-center justify-center rounded-full font-display text-3xl ${s.c}`}>{i + 1}</span>
-              <h3 className="mt-5 font-display text-2xl">{s.t}</h3>
-              <p className="mt-2 flex-1 text-muted-foreground">{s.b}</p>
-              {s.link && (
-                <Button asChild variant="outline" className="mt-5 w-fit rounded-full"><a href={s.link.href} target="_blank" rel="noreferrer">{s.link.label}</a></Button>
-              )}
-              {s.copy && <StepCopy />}
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "ASTROCAT ($ASTRO) — Nine Lives in Orbit" },
+      {
+        name: "description",
+        content:
+          "Official portal for ASTROCAT ($ASTRO) on Solana. Verify the contract, explore live market data, learn Web3 safety in AstroCat Academy, and build memes.",
+      },
+      { property: "og:title", content: "ASTROCAT ($ASTRO) — Nine Lives in Orbit" },
+      {
+        property: "og:description",
+        content:
+          "The dark-space gold astronaut cat of Solana. Verified CA, live DEX Screener chart, AstroCat Academy, and creator tools.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:site", content: "@AstroCatCoinSol" },
+    ],
+  }),
+  component: Index,
+});
 
 function Index() {
   useScrollFx();
+
   return (
-    <main className="site-page relative min-h-screen overflow-x-clip bg-background text-foreground">
-      <div className="progress pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 bg-primary" />
+    <main className="relative min-h-screen overflow-x-clip bg-background text-foreground">
+      <div className="progress pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 bg-gold" />
 
-      <div className="relative z-10">
-        <SiteHeader />
+      <SiteHeader />
 
-        {/* HERO */}
-        <section id="top" className="space-hero relative isolate overflow-hidden bg-space text-space-foreground">
-          <img src={spaceScene} alt="Polished gold AstroCat astronaut coin floating in space" width={1672} height={941} fetchPriority="high" className="space-scene absolute inset-0 -z-10 h-full w-full object-cover" />
-          <div className="hero-content mx-auto flex max-w-6xl items-center px-6">
-            <div className="hero-copy max-w-[470px]">
-              <p className="hero-in flex items-center gap-2 text-xs font-medium uppercase text-space-muted" style={d(0.1)}><span className="live-dot" /> Launched on pump.fun · Solana</p>
-              <h1 className="hero-in mt-5 font-display text-7xl leading-none text-gold sm:text-8xl" style={d(0.2)}>ASTROCAT<span className="mt-1 block text-4xl text-space-foreground sm:text-5xl">COIN.</span></h1>
-              <p className="hero-in mt-5 text-lg text-space-muted sm:text-xl" style={d(0.3)}>To the moon, one paw at a time.</p>
-              <div className="hero-in mt-7 flex flex-wrap gap-3" style={d(0.4)}>
-                <Button asChild className="h-12 rounded-full bg-gold px-6 text-gold-foreground hover:bg-gold/90"><a href={PUMP_URL} target="_blank" rel="noreferrer"><PumpPill /> Buy $ASTRO <ArrowUpRight /></a></Button>
-                <Button asChild variant="outline" className="h-12 rounded-full border-space-foreground/30 bg-space/50 px-5 text-space-foreground hover:bg-space-foreground/10 hover:text-space-foreground"><a href={X_URL} target="_blank" rel="noreferrer">Follow on 𝕏 <ArrowUpRight /></a></Button>
-              </div>
-              <CopyCA className="hero-in mt-6" />
-            </div>
-          </div>
-        </section>
+      {/* HERO: Cinematic Dark Space & Gold */}
+      <section id="top" className="relative isolate overflow-hidden bg-space text-space-foreground">
+        <img
+          src={spaceScene}
+          alt="Polished gold AstroCat astronaut coin floating in deep space"
+          width={1672}
+          height={941}
+          fetchPriority="high"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[75%_center] opacity-85"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-space via-space/88 to-space/35"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-background via-transparent to-space/50"
+        />
 
-        <Marquee />
-
-        <LiveStats />
-
-        {/* WELCOME */}
-        <section className="mx-auto max-w-4xl px-6 py-20 text-center md:py-28">
-          <div data-reveal="words">
-            <h2 className="font-display text-5xl leading-tight md:text-7xl">
-              <Words text="Welcome aboard." /> <span className="text-primary"><Words text="Day one of the mission." /></span>
-            </h2>
-          </div>
-          <p data-reveal="" style={d(0.2)} className="mt-6 text-xl text-muted-foreground">
-            A cat, a helmet, and a community finding its way through Solana. Meet $ASTRO — our little corner of the galaxy.
-          </p>
-          <a data-reveal="pop" style={d(0.35)} href={PUMP_URL} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 text-muted-foreground hover:text-foreground">
-            <PumpPill className="h-8 w-8" /> Fair launched on <span className="font-display text-xl text-foreground">pump.fun</span>
-          </a>
-        </section>
-
-        {/* STORY */}
-        <section id="story" className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-16 md:grid-cols-2 md:py-24">
-          <div data-reveal="left">
-            <p className="font-display text-lg uppercase tracking-widest text-primary">The origin story</p>
-            <h2 className="mt-2 font-display text-4xl md:text-6xl">Before the moon, <span className="text-accent [-webkit-text-stroke:1.5px_var(--foreground)]">there was a cat.</span></h2>
-            <p className="mt-6 text-lg text-muted-foreground">
-              Every great mission needs a pilot. We gave the cat a helmet, minted a gold coin and lit the rockets. The ship just left the pad — the crew is forming right now.
+        <div className="mx-auto max-w-6xl px-6 pb-16 pt-14 md:pb-24 md:pt-20">
+          <div className="max-w-2xl">
+            <p
+              className="hero-in flex flex-wrap items-center gap-2 text-xs font-medium text-gold"
+              style={delay(0.05)}
+            >
+              <span>Solana Memecoin</span>
+              <span aria-hidden="true" className="text-space-muted">
+                ·
+              </span>
+              <span className="text-space-muted">Fair Launched on pump.fun</span>
+              <span aria-hidden="true" className="text-space-muted">
+                ·
+              </span>
+              <span className="text-space-muted">0% Tax</span>
             </p>
-            <p className="mt-4 font-display text-2xl">Welcome aboard, cadet. 🐾</p>
-          </div>
-          <div data-reveal="right" style={d(0.15)} className="relative">
-            <div data-parallax="-0.06">
-              <img src={rocket} alt="Gold AstroCat riding a rocket toward a golden moon with a trail of coins" loading="lazy" width={1024} height={1024} className="ink aspect-square w-full rotate-2 rounded-3xl object-cover transition-transform duration-500 hover:rotate-0" />
+
+            <h1
+              className="hero-in mt-4 font-display text-[clamp(2.5rem,5vw,4.25rem)] font-extrabold leading-[1.06] text-space-foreground"
+              style={delay(0.12)}
+            >
+              ASTROCAT. <span className="text-gold">Nine Lives in Orbit.</span>
+            </h1>
+
+            <p
+              className="hero-in mt-5 max-w-xl text-base leading-relaxed text-space-muted md:text-lg"
+              style={delay(0.18)}
+            >
+              A community-owned golden astronaut cat exploring Solana one paw at a time. Verify the
+              official contract below, track live liquidity, learn safe Web3 habits in AstroCat
+              Academy, and create memes with the crew.
+            </p>
+
+            <div className="hero-in mt-7 flex flex-wrap items-center gap-3" style={delay(0.24)}>
+              <Button
+                asChild
+                className="h-11 shrink-0 whitespace-nowrap rounded-lg bg-gold px-6 text-sm font-semibold text-gold-foreground hover:bg-gold/90"
+              >
+                <a href={PUMP_URL} target="_blank" rel="noreferrer">
+                  Buy $ASTRO <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </Button>
+              <ConnectWallet />
+              <Button
+                asChild
+                variant="outline"
+                className="h-11 shrink-0 whitespace-nowrap rounded-lg border-border bg-card/70 px-4 text-sm font-medium text-foreground hover:border-gold/50 hover:bg-accent"
+              >
+                <a href={X_URL} target="_blank" rel="noreferrer">
+                  Follow on X <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </Button>
             </div>
-            <span className="ink-sm absolute -bottom-5 -left-3 -rotate-6 rounded-full bg-primary px-4 py-2 font-display text-primary-foreground">Mission log #001</span>
+
+            <VerifiedContractBar />
           </div>
-        </section>
+        </div>
+      </section>
 
-        <HowToBuy />
+      {/* ADJACENT PROOF: Live DEX Screener Market Telemetry */}
+      <LiveStats />
 
-        <Marquee tone="primary" reverse tilt="rotate-2" />
-
-        {/* TOKENOMICS */}
-        <section id="tokenomics" className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-          <div data-reveal="words" className="text-center">
-            <h2 className="font-display text-5xl md:text-7xl"><Words text="Tokenomics." /> <span className="text-primary"><Words text="Simple." /></span></h2>
+      {/* ORIGIN LORE & FAIR TOKENOMICS */}
+      <section id="story" className="starfield-grid mx-auto max-w-6xl px-6 py-20 md:py-28">
+        <div className="grid items-stretch gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+          <div data-reveal="" className="overflow-hidden rounded-xl border border-border bg-card">
+            <img
+              src={orbitPortrait}
+              alt="Mackerel tabby AstroCat inside a brushed gold and carbon astronaut helmet in deep space"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="aspect-square h-full w-full object-cover"
+            />
           </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {[["1B", "Total supply", "bg-sun"], ["0%", "Buy & sell tax", "bg-accent"], ["Fair", "Launch on pump.fun", "bg-primary text-primary-foreground"]].map(([v, l, c], i) => (
-              <div key={l} data-reveal="pop" style={d(i * 0.12)} className={`ink pop rounded-3xl p-8 text-center ${c}`}>
-                <p className="font-display text-6xl">{v}</p>
-                <p className="mt-2 font-medium">{l}</p>
-              </div>
+
+          <div
+            data-reveal=""
+            className="flex flex-col justify-between rounded-xl border border-border bg-card p-6 md:p-9"
+          >
+            <div>
+              <p className="text-sm font-medium text-gold">The origin story</p>
+              <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-5xl">
+                Eight lives on Earth. The ninth belongs to the crew.
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+                Every classic internet mascot starts with a simple spark. ASTROCAT pairs the
+                stripped-back transparency of Solana&apos;s best cat lore with a gold helmet, an
+                open fair launch on pump.fun, and zero hidden allocations.
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                No vague utility promises, no private insider unlocks, and no gatekeeping. Just a
+                verifiable contract, real on-chain market data, newcomer safety education, and open
+                creative tools anyone can use.
+              </p>
+            </div>
+
+            <div
+              id="tokenomics"
+              className="mt-8 grid grid-cols-2 gap-4 border-t border-border pt-6"
+            >
+              {TOKENOMICS.map((spec) => (
+                <div
+                  key={spec.label}
+                  className="rounded-lg border border-border bg-background/60 p-4"
+                >
+                  <p className="text-xs text-muted-foreground">{spec.label}</p>
+                  <p className="font-mono-tabular mt-1.5 text-lg font-semibold text-gold md:text-xl">
+                    {spec.value}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">{spec.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* HOW TO BUY: 4-Step Editorial Guide */}
+      <section id="how-to-buy" className="border-y border-border bg-card/40 py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <div data-reveal="" className="max-w-2xl">
+            <p className="text-sm font-medium text-gold">Onboarding briefing</p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-5xl">
+              How to buy $ASTRO safely
+            </h2>
+            <p className="mt-3 text-base text-muted-foreground">
+              Four straightforward steps from a fresh Solana wallet to verified on-chain ownership.
+            </p>
+          </div>
+
+          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {BUY_STEPS.map((step, i) => (
+              <li
+                key={step.num}
+                data-reveal=""
+                style={delay(i * 0.08)}
+                className="flex flex-col rounded-xl border border-border bg-card p-6"
+              >
+                <span className="font-mono-tabular text-sm font-semibold text-gold">
+                  {step.num}
+                </span>
+                <h3 className="mt-3 font-display text-xl font-bold text-foreground">
+                  {step.title}
+                </h3>
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {step.body}
+                </p>
+
+                {"links" in step && step.links && (
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {step.links.map((link) => (
+                      <Button
+                        key={link.label}
+                        asChild
+                        variant="outline"
+                        size="sm"
+                        className="h-9 rounded-lg border-border bg-background px-3.5 text-xs hover:border-gold/50 hover:bg-accent"
+                      >
+                        <a href={link.href} target="_blank" rel="noreferrer">
+                          {link.label} <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      </Button>
+                    ))}
+                  </div>
+                )}
+
+                {"copy" in step && step.copy && <StepCopyButton />}
+              </li>
             ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* LIVE DARK CHART */}
+      <LiveChart />
+
+      {/* ASTROCAT ACADEMY (cate.meme inspired interactive education hub) */}
+      <AstroCatAcademy />
+
+      {/* CREATOR SUITE: Meme Maker, Community Wall & AI Caption Studio */}
+      <MemeMaker />
+      <MemeWall />
+      <CaptionStudio />
+
+      {/* ROADMAP & FAQ */}
+      <Roadmap />
+      <Faq />
+
+      {/* FINAL CTA */}
+      <section className="mx-auto max-w-6xl px-6 pb-24">
+        <div
+          data-reveal=""
+          className="grid items-stretch gap-8 overflow-hidden rounded-xl border border-gold/25 bg-card p-6 md:grid-cols-[0.85fr_1.15fr] md:p-10"
+        >
+          <div className="overflow-hidden rounded-lg border border-border bg-space">
+            <img
+              src={moon}
+              alt="Gold AstroCat planting a golden coin flag on the moon"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="aspect-square h-full w-full object-cover"
+            />
           </div>
-        </section>
 
-        <Roadmap />
-
-        <LiveChart />
-
-        <MemeMaker />
-
-        <MemeWall />
-
-        <CaptionStudio />
-
-        <Faq />
-
-        {/* FINAL CTA */}
-        <section className="mx-auto max-w-5xl px-6 pb-24">
-          <div data-reveal="" className="relative grid items-center gap-10 border-y border-border/20 py-12 text-center md:grid-cols-[1fr_1.2fr] md:text-left">
-            <img src={moon} alt="Gold AstroCat planting a coin flag on a golden moon" loading="lazy" width={1024} height={1024} className="ink relative mx-auto aspect-square w-full max-w-xs -rotate-2 rounded-3xl object-cover md:max-w-none" />
-            <div className="relative">
-              <h2 className="font-display text-5xl md:text-6xl">Ready for liftoff?</h2>
-              <p className="mt-3 max-w-lg text-lg text-muted-foreground">Meet the crew, explore the coin, and make the mission your own.</p>
-              <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
-                <a href={PUMP_URL} target="_blank" rel="noreferrer" className="ink pop flex items-center gap-2 rounded-full bg-primary px-7 py-3 font-display text-lg text-primary-foreground"><PumpPill /> Buy $ASTRO</a>
-                <a href="#how-to-buy" className="ink pop rounded-full bg-card px-7 py-3 font-display text-lg">How to buy</a>
-              </div>
+          <div className="flex flex-col justify-center">
+            <p className="text-sm font-medium text-gold">Join the crew</p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-5xl">
+              Ready for liftoff?
+            </h2>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground">
+              Verify the contract, double-check the safety checklist in AstroCat Academy, and build
+              something memorable with the Solana crew.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button
+                asChild
+                className="h-11 whitespace-nowrap rounded-lg bg-gold px-6 text-sm font-semibold text-gold-foreground hover:bg-gold/90"
+              >
+                <a href={PUMP_URL} target="_blank" rel="noreferrer">
+                  Buy $ASTRO <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="h-11 whitespace-nowrap rounded-lg border-border bg-background px-5 text-sm hover:border-gold/50 hover:bg-accent"
+              >
+                <a href="#academy">Explore Academy</a>
+              </Button>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <footer className="border-t-[3px] border-foreground bg-foreground px-6 pb-28 pt-12 text-center text-sm text-background md:pb-12">
-          <img src="/favicon.png?v=astrocoin" alt="AstroCat Coin" width={64} height={64} loading="lazy" className="mx-auto mb-3 h-16 w-16 rounded-full" />
-          <p className="font-display text-3xl text-sun">ASTROCAT</p>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-6">
-            <a href={X_URL} target="_blank" rel="noreferrer" className="hover:text-sun">Follow @AstroCatCoinSol on 𝕏</a>
-            <a href={PUMP_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-sun"><PumpPill className="h-5 w-5" /> Powered by pump.fun</a>
+      {/* QUIET FOOTER */}
+      <footer className="border-t border-border bg-space px-6 pb-24 pt-12 text-sm text-muted-foreground md:pb-12">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col justify-between gap-6 border-b border-border pb-8 md:flex-row md:items-center">
+            <a
+              href="#top"
+              className="inline-flex items-center gap-2.5 font-display text-lg font-bold text-foreground"
+            >
+              <img
+                src="/favicon.png?v=astrocoin"
+                alt=""
+                width={28}
+                height={28}
+                className="h-7 w-7 rounded-full border border-gold/40"
+              />
+              <span>ASTROCAT</span>
+            </a>
+
+            <div className="flex flex-wrap items-center gap-5 text-sm">
+              <a
+                href={X_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-gold"
+              >
+                @AstroCatCoinSol
+              </a>
+              <a
+                href={PUMP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-gold"
+              >
+                pump.fun
+              </a>
+              <a
+                href={DEXSCREENER_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-gold"
+              >
+                DEX Screener
+              </a>
+              <a
+                href={SOLSCAN_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-gold"
+              >
+                Solscan
+              </a>
+            </div>
           </div>
-          <p className="mx-auto mt-6 max-w-xl opacity-70">$ASTRO is a meme coin with no intrinsic value or expectation of financial return. Not financial advice. © 2026 AstroCat Coin.</p>
-        </footer>
-      </div>
+
+          <div className="mt-6 flex flex-col justify-between gap-4 text-xs leading-relaxed text-muted-foreground md:flex-row md:items-center">
+            <p className="max-w-2xl">
+              $ASTRO is a community-driven meme coin on Solana with no intrinsic value and no
+              expectation of financial return. Nothing on this site is financial or investment
+              advice.
+            </p>
+            <p className="shrink-0">© 2026 ASTROCAT Community</p>
+          </div>
+        </div>
+      </footer>
 
       <MobileBuyBar />
     </main>

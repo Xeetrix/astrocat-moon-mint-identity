@@ -1,61 +1,83 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { CA, X_URL, PUMP_URL } from "@/lib/project";
+import { ArrowUpRight } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { CA, PUMP_URL, SOLSCAN_URL, X_URL } from "@/lib/project";
 
+type FaqItem = {
+  q: string;
+  a: string;
+  link?: { href: string; label: string };
+};
 
-type FaqItem = { q: string; a: string; link?: { href: string; label: string } };
-
-const faqs: FaqItem[] = [
+const FAQS: FaqItem[] = [
   {
-    q: "What is AstroCat Coin?",
-    a: "$ASTRO is a cat-astronaut meme coin on Solana, launched on pump.fun. The project brings together gold coin artwork, community memes, and a crew of AstroCat fans.",
+    q: "What is ASTROCAT ($ASTRO)?",
+    a: "$ASTRO is a community-driven astronaut cat memecoin on Solana, fair launched on pump.fun. This portal brings together verified contract tools, live DEX Screener data, AstroCat Academy safety lessons, and community meme creation.",
   },
   {
-    q: "Where can I buy $ASTRO?",
-    a: "Straight from the $ASTRO page on pump.fun, or from any Solana wallet you already use: paste the contract address into Phantom or Solflare and swap SOL for $ASTRO.",
-    link: { href: PUMP_URL, label: "Open $ASTRO on pump.fun ↗" },
+    q: "What is the official Solana contract address?",
+    a: `${CA} — always verify the first four characters (CiK6) and last four characters (pump) against this site and @AstroCatCoinSol before executing any swap.`,
+    link: { href: SOLSCAN_URL, label: "Verify on Solscan" },
   },
   {
-    q: "What is the contract address?",
-    a: `${CA} — verify the full address against this site and the official X account before trading.`,
-    link: { href: X_URL, label: "Official 𝕏 account ↗" },
+    q: "Where can I buy or trade $ASTRO?",
+    a: "Trade directly on the official $ASTRO page on pump.fun, or paste the verified contract address into Phantom or Solflare to swap SOL for $ASTRO.",
+    link: { href: PUMP_URL, label: "Open $ASTRO on pump.fun" },
   },
   {
-    q: "Is there a buy or sell tax?",
-    a: "The token is advertised with 0% token transfer tax. Network fees, trading platform fees, price impact and slippage can still apply. Review the quoted total in your wallet before confirming a trade.",
+    q: "Do I need to connect my wallet to use AstroCat Academy or the Meme Maker?",
+    a: "Never. AstroCat Academy, the live chart, the Meme Maker, and the Community Meme Wall are 100% accessible without connecting a wallet. The optional Connect Wallet button uses Wallet Standard in read-only mode and never requests signatures or transactions.",
   },
   {
-    q: "Can I sell whenever I want?",
-    a: "Yes. $ASTRO trades on the open market through pump.fun and Solana DEXes, so you can swap back to SOL any time there's liquidity in the pool.",
+    q: "Is there any buy or sell tax?",
+    a: "$ASTRO has 0% token transfer tax. Standard Solana network fees, launchpad or DEX swap fees, price impact, and slippage still apply — always review your wallet simulation before confirming.",
   },
   {
-    q: "Is $ASTRO a good investment?",
-    a: "Honestly? No one can promise that. It's a meme coin with no intrinsic value and no expectation of financial return. Only spend what you'd be fine losing while having a laugh.",
+    q: "Is $ASTRO a financial investment?",
+    a: "No. $ASTRO is a pure internet memecoin with no intrinsic value and no expectation of financial return. Only participate with an entertainment budget you are completely comfortable losing.",
   },
   {
-    q: "How do I help the mission?",
-    a: "Make a meme in the maker above, post it and tag @AstroCatCoinSol, answer questions from new cadets, and keep the contract address honest wherever it's posted.",
+    q: "How can I contribute to the ASTROCAT community?",
+    a: "Create original artwork in the Meme Maker, publish it to the Community Meme Wall, tag @AstroCatCoinSol on X, and share the Academy safety checklist with newcomers.",
+    link: { href: X_URL, label: "Follow @AstroCatCoinSol on X" },
   },
 ];
 
 export function Faq() {
-
   return (
-    <section id="faq" className="mx-auto max-w-4xl px-6 py-16 md:py-24">
-      <div data-reveal="words" className="text-center">
-        <p className="font-display text-lg uppercase tracking-widest text-primary">Flight manual</p>
-        <h2 className="mt-2 font-display text-5xl md:text-7xl">
-          Frequently asked questions.
+    <section id="faq" className="mx-auto max-w-4xl px-6 py-20 md:py-28">
+      <div data-reveal="" className="max-w-2xl">
+        <p className="text-sm font-medium text-gold">Flight manual</p>
+        <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-5xl">
+          Frequently asked questions
         </h2>
       </div>
 
       <Accordion type="single" collapsible defaultValue="faq-0" className="mt-10">
-        {faqs.map((f, i) => <AccordionItem key={f.q} value={`faq-${i}`} className="border-border/20">
-          <AccordionTrigger className="gap-4 py-5 text-base font-medium">{f.q}</AccordionTrigger>
-          <AccordionContent className="text-base text-muted-foreground">
-            <p className="break-words">{f.a}</p>
-            {f.link && <a href={f.link.href} target="_blank" rel="noreferrer" className="mt-3 inline-block font-medium text-primary underline underline-offset-4">{f.link.label}</a>}
-          </AccordionContent>
-        </AccordionItem>)}
+        {FAQS.map((item, i) => (
+          <AccordionItem key={item.q} value={`faq-${i}`} className="border-b border-border">
+            <AccordionTrigger className="gap-4 py-5 text-left font-display text-base font-semibold text-foreground hover:text-gold hover:no-underline md:text-lg">
+              {item.q}
+            </AccordionTrigger>
+            <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground md:text-base">
+              <p className="break-words">{item.a}</p>
+              {item.link && (
+                <a
+                  href={item.link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 font-medium text-gold underline-offset-4 hover:underline"
+                >
+                  {item.link.label} <ArrowUpRight className="h-4 w-4" />
+                </a>
+              )}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
       </Accordion>
     </section>
   );

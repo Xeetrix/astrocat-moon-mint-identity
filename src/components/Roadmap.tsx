@@ -1,73 +1,76 @@
-const phases = [
-  {
-    tag: "Done",
-    title: "Liftoff",
-    body: "Fair launch on pump.fun. Contract live, website up, mission logo and coin art in the wild.",
-    state: "done" as const,
-    c: "bg-pump text-foreground",
-  },
-  {
-    tag: "Now",
-    title: "Crew building",
-    body: "Grow the community on X, share original memes, and prepare applications for token directories.",
-    state: "now" as const,
-    c: "bg-primary text-primary-foreground",
-  },
-  {
-    tag: "Live",
-    title: "Tools & toys",
-    body: "Meme maker, community gallery, market chart, and caption studio are available on the site.",
-    state: "done" as const,
-    c: "bg-sun text-foreground",
-  },
-  {
-    tag: "Someday",
-    title: "Bigger orbit",
-    body: "Bigger exchanges, real partnerships, and a cat on every dashboard in crypto. No promises — just a heading.",
-    state: "next" as const,
-    c: "bg-accent text-accent-foreground",
-  },
-];
+import type { CSSProperties } from "react";
 
-function Check() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
-      <path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+const PHASES = [
+  {
+    step: "01",
+    status: "Completed",
+    title: "Fair Liftoff",
+    body: "Launched openly on pump.fun with a fixed 1B supply, 0% token tax, and verifiable contract metadata on Solana.",
+    active: false,
+  },
+  {
+    step: "02",
+    status: "Live now",
+    title: "Academy & Creator Suite",
+    body: "Live DEX Screener chart, AstroCat Academy scam-spotter tools, Canvas Meme Maker, signed-URL Meme Wall, and Caption Studio.",
+    active: true,
+  },
+  {
+    step: "03",
+    status: "In progress",
+    title: "Global Crew Expansion",
+    body: "Organic community raids on X, holder-submitted artwork packs, and transparent listings across major token trackers.",
+    active: true,
+  },
+  {
+    step: "04",
+    status: "Horizon",
+    title: "Deeper Orbit",
+    body: "Community-driven collaborations, wider liquidity venues, and new open creative tools. Direction, never financial promises.",
+    active: false,
+  },
+] as const;
 
 export function Roadmap() {
   return (
-    <section id="roadmap" className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-      <div data-reveal="words" className="text-center">
-        <p className="font-display text-lg uppercase tracking-widest text-primary">Flight plan</p>
-        <h2 className="mt-2 font-display text-5xl md:text-7xl">Roadmap</h2>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-          Our mission so far, and the direction ahead. Future milestones are goals, not guarantees.
-        </p>
-      </div>
-
-      <div className="relative mt-14">
-        <div data-reveal="" className="pointer-events-none absolute left-[10%] right-[10%] top-8 hidden lg:block">
-          <div className="draw border-t-[3px] border-dashed border-foreground" />
+    <section id="roadmap" className="border-y border-border bg-card/40 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-6">
+        <div data-reveal="" className="max-w-2xl">
+          <p className="text-sm font-medium text-gold">Flight plan</p>
+          <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-5xl">
+            Roadmap in plain English
+          </h2>
+          <p className="mt-3 text-base text-muted-foreground">
+            What has shipped so far and where the community is heading next. Future milestones are
+            shared goals, not guarantees.
+          </p>
         </div>
-        <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {phases.map((p, i) => (
+
+        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {PHASES.map((phase, i) => (
             <li
-              key={p.title}
-              data-reveal="pop"
-              style={{ ["--d" as string]: `${i * 0.12}s` }}
-              className="ink pop flex flex-col rounded-3xl bg-card p-6"
+              key={phase.title}
+              data-reveal=""
+              style={{ ["--d" as string]: `${i * 0.08}s` } as CSSProperties}
+              className={`flex flex-col rounded-xl border p-6 ${
+                phase.active ? "border-gold/40 bg-card" : "border-border bg-background/60"
+              }`}
             >
-              <span className={`ink-sm flex h-12 w-12 items-center justify-center rounded-full font-display ${p.c}`}>
-                {p.state === "done" ? <Check /> : p.state === "now" ? <span className="live-dot" /> : i + 1}
-              </span>
-              <span className="mt-4 w-fit rounded-full bg-background px-3 py-1 font-display text-xs uppercase tracking-widest">
-                {p.tag}
-              </span>
-              <h3 className="mt-3 font-display text-2xl">{p.title}</h3>
-              <p className="mt-2 flex-1 text-muted-foreground">{p.body}</p>
+              <div className="flex items-center gap-2 text-xs">
+                <span className="font-mono-tabular font-semibold text-gold">{phase.step}</span>
+                <span aria-hidden="true" className="text-muted-foreground">
+                  ·
+                </span>
+                <span
+                  className={phase.active ? "font-medium text-foreground" : "text-muted-foreground"}
+                >
+                  {phase.status}
+                </span>
+              </div>
+              <h3 className="mt-4 font-display text-xl font-bold text-foreground">{phase.title}</h3>
+              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
+                {phase.body}
+              </p>
             </li>
           ))}
         </ol>
