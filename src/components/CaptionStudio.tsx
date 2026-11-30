@@ -3,14 +3,17 @@ import { useServerFn } from "@tanstack/react-start";
 import { Check, Copy, LoaderCircle, Sparkles } from "lucide-react";
 import { generateCaptions, type Caption } from "@/lib/captions.functions";
 import { useCopy } from "@/hooks/use-copy";
+import { InteractiveCard } from "@/components/InteractiveCard";
 import { Button } from "@/components/ui/button";
 
 function CaptionCard({ caption }: { caption: Caption }) {
   const { copied, error, copy } = useCopy();
 
   return (
-    <article
-      data-reveal=""
+    <InteractiveCard
+      as="article"
+      reveal
+      maxTilt={2.5}
       className="flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-border bg-card p-6"
     >
       <div>
@@ -35,7 +38,7 @@ function CaptionCard({ caption }: { caption: Caption }) {
           </p>
         )}
       </div>
-    </article>
+    </InteractiveCard>
   );
 }
 
@@ -73,7 +76,7 @@ export function CaptionStudio() {
   }, [captions, platformFilter]);
 
   return (
-    <section id="captions" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+    <section id="captions" className="cv-section mx-auto max-w-6xl px-6 py-20 md:py-28">
       <div
         data-reveal=""
         className="flex flex-col justify-between gap-6 rounded-xl border border-border bg-card p-6 md:flex-row md:items-center md:p-8"
@@ -92,7 +95,7 @@ export function CaptionStudio() {
         <Button
           onClick={() => void run()}
           disabled={loading}
-          className="h-11 w-fit shrink-0 whitespace-nowrap rounded-lg bg-gold px-5 text-sm font-semibold text-gold-foreground hover:bg-gold/90"
+          className="btn-shimmer h-11 w-fit shrink-0 whitespace-nowrap rounded-lg bg-gold px-5 text-sm font-semibold text-gold-foreground hover:bg-gold/90"
         >
           {loading ? (
             <LoaderCircle className="h-4 w-4 animate-spin motion-reduce:animate-none" />

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { InteractiveCard } from "@/components/InteractiveCard";
 
 const PHASES = [
   {
@@ -33,7 +34,7 @@ const PHASES = [
 
 export function Roadmap() {
   return (
-    <section id="roadmap" className="border-y border-border bg-card/40 py-20 md:py-28">
+    <section id="roadmap" className="cv-section border-y border-border bg-card/40 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <div data-reveal="" className="max-w-2xl">
           <p className="text-sm font-medium text-gold">Flight plan</p>
@@ -48,10 +49,11 @@ export function Roadmap() {
 
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PHASES.map((phase, i) => (
-            <li
+            <InteractiveCard
               key={phase.title}
-              data-reveal=""
-              style={{ ["--d" as string]: `${i * 0.08}s` } as CSSProperties}
+              as="li"
+              reveal
+              style={{ ["--d" as string]: `${i * 0.045}s` } as CSSProperties}
               className={`flex flex-col rounded-xl border p-6 ${
                 phase.active ? "border-gold/40 bg-card" : "border-border bg-background/60"
               }`}
@@ -71,7 +73,7 @@ export function Roadmap() {
               <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {phase.body}
               </p>
-            </li>
+            </InteractiveCard>
           ))}
         </ol>
       </div>

@@ -135,7 +135,7 @@ export function MemeWall() {
   const memes = data ?? [];
 
   return (
-    <section id="wall" className="border-y border-border bg-card/40 py-20 md:py-28">
+    <section id="wall" className="cv-section border-y border-border bg-card/40 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <div
           data-reveal=""
@@ -213,7 +213,7 @@ export function MemeWall() {
               <Button
                 onClick={() => void post()}
                 disabled={busy}
-                className="h-11 w-full rounded-lg bg-gold px-5 text-sm font-semibold text-gold-foreground hover:bg-gold/90"
+                className="btn-shimmer h-11 w-full rounded-lg bg-gold px-5 text-sm font-semibold text-gold-foreground hover:bg-gold/90"
               >
                 <Upload className="h-4 w-4" />
                 {busy ? "Uploading…" : "Publish meme"}
@@ -297,8 +297,9 @@ export function MemeWall() {
                       src={m.url}
                       alt={`$ASTRO community meme by ${m.handle}`}
                       loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
-                      className="aspect-square w-full bg-space object-cover"
+                      className="aspect-square w-full bg-space object-cover transition-transform duration-300 hover:scale-[1.02]"
                     />
                     <figcaption className="border-t border-border px-4 py-3.5">
                       <div className="flex items-center gap-2 text-xs text-muted-foreground">

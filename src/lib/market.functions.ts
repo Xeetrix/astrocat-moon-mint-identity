@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { pickStats, type MarketStats } from "./market";
 
-const CA = "CiK6YjKq2FEVMJaiiK5EY7kwNug3qcNsA36sPLfnpump";
+import { CA } from "./project";
+
 const FEED = `https://api.dexscreener.com/token-pairs/v1/solana/${CA}`;
 
 export type MarketResult = { stats: MarketStats | null; error?: string };

@@ -156,7 +156,13 @@ section[id] {
   scroll-margin-top: 84px;
 }
 
-/* Subtle deep-space background grid texture */
+/* Below-the-fold layout/paint skip for faster First Paint & smooth scrolling */
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
+}
+
+/* Subtle deep-space background dot grid */
 .starfield-grid {
   background-image:
     radial-gradient(oklch(0.82 0.145 86 / 10%) 1px, transparent 1px),
@@ -169,42 +175,220 @@ section[id] {
     24px 24px;
 }
 
+/* ---------- 60fps GPU Starfield & Hero Orbit ---------- */
+@keyframes star-drift-slow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-120px, -80px, 0);
+  }
+}
+
+@keyframes star-drift-fast {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(96px, -64px, 0);
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.055);
+  }
+}
+
+.starfield-layer-a {
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, oklch(0.955 0.012 88 / 55%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 42% 68%, oklch(0.82 0.145 86 / 55%) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 76% 18%, oklch(0.955 0.012 88 / 45%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 88% 72%, oklch(0.82 0.145 86 / 45%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 28% 84%, oklch(0.955 0.012 88 / 40%) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 62% 38%, oklch(0.955 0.012 88 / 38%) 50%, transparent 100%);
+  background-size: 360px 360px;
+  animation: star-drift-slow 38s linear infinite;
+  will-change: transform;
+}
+
+.starfield-layer-b {
+  background-image:
+    radial-gradient(1.8px 1.8px at 22% 48%, oklch(0.82 0.145 86 / 42%) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 68% 12%, oklch(0.955 0.012 88 / 35%) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 84% 58%, oklch(0.82 0.145 86 / 35%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 48% 90%, oklch(0.955 0.012 88 / 30%) 50%, transparent 100%);
+  background-size: 480px 480px;
+  animation: star-drift-fast 52s linear infinite;
+  will-change: transform;
+}
+
+.hero-orbit {
+  animation: hero-float 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Zero-block instant first-paint entrance (no initial opacity: 0 hide) */
+@keyframes hero-enter-lift {
+  from {
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: hero-enter-lift 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+/* ---------- Seamless Cosmic Ticker ---------- */
+@keyframes cosmic-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.cosmic-ticker-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.cosmic-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: cosmic-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.cosmic-ticker-mask:hover .cosmic-ticker-track,
+.cosmic-ticker-mask:focus-within .cosmic-ticker-track {
+  animation-play-state: paused;
+}
+
+/* ---------- Brushed Gold Shimmer CTA ---------- */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 26%,
+    oklch(0.99 0.02 90 / 45%) 49%,
+    transparent 72%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover {
+  transform: translate3d(0, -1.5px, 0);
+}
+
+.btn-shimmer:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+.btn-shimmer:active {
+  transform: translate3d(0, 0.5px, 0) scale(0.985);
+}
+
+/* ---------- Desktop Mouse-Follow Spotlight & Micro 3D Tilt ---------- */
+.cosmic-card {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  --spot-opacity: 0;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease;
+}
+
+.cosmic-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--spot-opacity);
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    oklch(0.82 0.145 86 / 14%),
+    transparent 70%
+  );
+  transition: opacity 200ms ease;
+  z-index: 0;
+}
+
+.cosmic-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cosmic-card:hover {
+    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, -2px, 0);
+    border-color: oklch(0.82 0.145 86 / 34%);
+  }
+}
+
 /* Scroll progress hairline */
 .progress {
   transform: scaleX(var(--scroll, 0));
   transform-origin: left;
+  will-change: transform;
 }
 
-/* Smooth compositor-only reveal transitions */
-@keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.hero-in {
-  opacity: 0;
-  animation: hero-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: var(--d, 0s);
-}
-
+/* Fast, snappy scroll reveals */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--d, 0s);
 }
 
 [data-reveal].in {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Panel swap animation (Academy tabs / quiz steps) */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panel-enter {
+  animation: panel-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Safe-area spacing for compact mobile action bar */
@@ -216,9 +400,20 @@ section[id] {
   html {
     scroll-behavior: auto;
   }
-  .hero-in {
-    animation: none;
-    opacity: 1;
+  .starfield-layer-a,
+  .starfield-layer-b,
+  .hero-orbit,
+  .hero-enter,
+  .cosmic-ticker-track,
+  .panel-enter {
+    animation: none !important;
+  }
+  .btn-shimmer,
+  .btn-shimmer::after,
+  .cosmic-card,
+  .cosmic-card::before {
+    transition: none !important;
+    transform: none !important;
   }
   [data-reveal] {
     opacity: 1;

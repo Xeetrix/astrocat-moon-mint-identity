@@ -1,4 +1,6 @@
-export const CA = "CiK6YjKq2FEVMJaiiK5EY7kwNug3qcNsA36sPLfnpump";
+export const CA = "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump";
+export const CA_START = CA.slice(0, 4);
+export const CA_END = CA.slice(-4);
 export const X_URL = "https://x.com/AstroCatCoinSol";
 export const PUMP_URL = `https://pump.fun/coin/${CA}`;
 export const DEXSCREENER_URL = `https://dexscreener.com/solana/${CA}`;

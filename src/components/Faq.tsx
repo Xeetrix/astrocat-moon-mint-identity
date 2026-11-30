@@ -5,7 +5,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { CA, PUMP_URL, SOLSCAN_URL, X_URL } from "@/lib/project";
+import { CA, CA_END, CA_START, PUMP_URL, SOLSCAN_URL, X_URL } from "@/lib/project";
 
 type FaqItem = {
   q: string;
@@ -20,7 +20,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "What is the official Solana contract address?",
-    a: `${CA} — always verify the first four characters (CiK6) and last four characters (pump) against this site and @AstroCatCoinSol before executing any swap.`,
+    a: `${CA} — always verify the first four characters (${CA_START}) and last four characters (${CA_END}) against this site and @AstroCatCoinSol before executing any swap.`,
     link: { href: SOLSCAN_URL, label: "Verify on Solscan" },
   },
   {
@@ -49,7 +49,7 @@ const FAQS: FaqItem[] = [
 
 export function Faq() {
   return (
-    <section id="faq" className="mx-auto max-w-4xl px-6 py-20 md:py-28">
+    <section id="faq" className="cv-section mx-auto max-w-4xl px-6 py-20 md:py-28">
       <div data-reveal="" className="max-w-2xl">
         <p className="text-sm font-medium text-gold">Flight manual</p>
         <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-5xl">

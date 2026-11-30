@@ -46,7 +46,7 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center gap-2">
           <Button
             asChild
-            className="hidden h-10 shrink-0 whitespace-nowrap rounded-lg bg-gold px-4 text-sm font-semibold text-gold-foreground hover:bg-gold/90 md:inline-flex"
+            className="btn-shimmer hidden h-10 shrink-0 whitespace-nowrap rounded-lg bg-gold px-4 text-sm font-semibold text-gold-foreground hover:bg-gold/90 md:inline-flex"
           >
             <a href={PUMP_URL} target="_blank" rel="noreferrer">
               Buy $ASTRO <ArrowUpRight className="h-4 w-4" />

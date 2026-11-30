@@ -7,11 +7,13 @@ describe("clipboard actions", () => {
   it("waits until the clipboard accepts the actual text", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal("navigator", { clipboard: { writeText } });
-    await copyText("CiK6YjKq2FEVMJaiiK5EY7kwNug3qcNsA36sPLfnpump");
-    expect(writeText).toHaveBeenCalledWith("CiK6YjKq2FEVMJaiiK5EY7kwNug3qcNsA36sPLfnpump");
+    await copyText("Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump");
+    expect(writeText).toHaveBeenCalledWith("Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump");
   });
   it("does not report success when permission is denied", async () => {
-    vi.stubGlobal("navigator", { clipboard: { writeText: vi.fn().mockRejectedValue(new Error("Denied")) } });
+    vi.stubGlobal("navigator", {
+      clipboard: { writeText: vi.fn().mockRejectedValue(new Error("Denied")) },
+    });
     await expect(copyText("test")).rejects.toThrow("Denied");
   });
 });

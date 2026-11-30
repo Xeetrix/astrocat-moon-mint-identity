@@ -99,7 +99,7 @@ export function MemeMaker() {
   )}`;
 
   return (
-    <section id="memes" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+    <section id="memes" className="cv-section mx-auto max-w-6xl px-6 py-20 md:py-28">
       <div data-reveal="" className="max-w-2xl">
         <p className="text-sm font-medium text-gold">Creator studio · 01</p>
         <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-5xl">
@@ -144,6 +144,8 @@ export function MemeMaker() {
                   <img
                     src={template.src}
                     alt={template.label}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="aspect-square w-full rounded-md object-cover"
                   />
@@ -215,7 +217,7 @@ export function MemeMaker() {
             <Button
               disabled={!ready}
               onClick={download}
-              className="h-11 flex-1 whitespace-nowrap rounded-lg bg-gold px-5 text-sm font-semibold text-gold-foreground hover:bg-gold/90"
+              className="btn-shimmer h-11 flex-1 whitespace-nowrap rounded-lg bg-gold px-5 text-sm font-semibold text-gold-foreground hover:bg-gold/90"
             >
               <Download className="h-4 w-4" />
               Download PNG

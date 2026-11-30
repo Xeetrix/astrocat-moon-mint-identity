@@ -10,7 +10,9 @@ import {
   XCircle,
 } from "lucide-react";
 import academyScene from "@/assets/images/astrocat_academy_scene_1795968868206.jpg";
+import { InteractiveCard } from "@/components/InteractiveCard";
 import { Button } from "@/components/ui/button";
+import { CA_END, CA_START } from "@/lib/project";
 
 type AcademyTab = "checklist" | "quiz" | "slang";
 type SlangCategory = "All" | "Basics" | "Trading" | "Security" | "Solana";
@@ -40,8 +42,7 @@ const CHECKLIST_ITEMS: ChecklistItem[] = [
   {
     id: "verify-ca",
     title: "Verify the contract address character-by-character",
-    detail:
-      "Always check both the first 4 characters (CiK6) and last 4 characters (pump) against this official site before swapping.",
+    detail: `Always check both the first 4 characters (${CA_START}) and last 4 characters (${CA_END}) against this official site before swapping.`,
   },
   {
     id: "never-seed",
@@ -95,7 +96,7 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
       "Two tokens named 'ASTROCAT' appear when you search on a Solana DEX. How should you identify the real $ASTRO?",
     options: [
       "Pick whichever token currently shows the highest green percentage",
-      "Paste the verified full contract address (CiK6…pump) from the official portal",
+      `Paste the verified full contract address (${CA_START}…${CA_END}) from the official portal`,
       "Choose the one with the newest creation timestamp",
     ],
     correctIndex: 1,
@@ -147,7 +148,7 @@ const SLANG_GLOSSARY: SlangEntry[] = [
     term: "CA (Contract Address)",
     category: "Basics",
     summary: "The unique on-chain ID string that identifies an exact token on Solana.",
-    example: "Always copy the CA (CiK6…pump) instead of searching by ticker name alone.",
+    example: `Always copy the CA (${CA_START}…${CA_END}) instead of searching by ticker name alone.`,
   },
   {
     term: "Seed Phrase",
@@ -328,8 +329,9 @@ export function AstroCatAcademy() {
               src={academyScene}
               alt="AstroCat tabby astronaut studying a glowing golden star chart inside a dark spacecraft observatory"
               loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
-              className="h-full min-h-[240px] w-full object-cover"
+              className="h-full min-h-[240px] w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-space/90 via-space/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6">
@@ -375,7 +377,10 @@ export function AstroCatAcademy() {
 
         {/* Tab 1: Safety Checklist */}
         {activeTab === "checklist" && (
-          <div role="tabpanel" className="mt-6 rounded-xl border border-border bg-card p-6 md:p-8">
+          <div
+            role="tabpanel"
+            className="panel-enter mt-6 rounded-xl border border-border bg-card p-6 md:p-8"
+          >
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
               <div>
                 <h3 className="font-display text-2xl font-bold text-foreground">
@@ -455,9 +460,12 @@ export function AstroCatAcademy() {
 
         {/* Tab 2: Scam-Spotter Quiz */}
         {activeTab === "quiz" && (
-          <div role="tabpanel" className="mt-6 rounded-xl border border-border bg-card p-6 md:p-8">
+          <div
+            role="tabpanel"
+            className="panel-enter mt-6 rounded-xl border border-border bg-card p-6 md:p-8"
+          >
             {quizFinished ? (
-              <div className="mx-auto max-w-xl py-6 text-center">
+              <div className="panel-enter mx-auto max-w-xl py-6 text-center">
                 <p className="text-sm font-medium text-gold">Quiz complete</p>
                 <h3 className="mt-2 font-display text-3xl font-bold text-foreground">
                   You scored{" "}
@@ -475,7 +483,7 @@ export function AstroCatAcademy() {
                 <div className="mt-6 flex justify-center gap-3">
                   <Button
                     onClick={resetQuiz}
-                    className="h-11 rounded-lg bg-gold px-5 text-sm font-semibold text-gold-foreground hover:bg-gold/90"
+                    className="btn-shimmer h-11 rounded-lg bg-gold px-5 text-sm font-semibold text-gold-foreground hover:bg-gold/90"
                   >
                     <RotateCcw className="h-4 w-4" />
                     Retake quiz
@@ -544,14 +552,14 @@ export function AstroCatAcademy() {
                   </div>
 
                   {currentAnswer !== undefined && (
-                    <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-background/80 p-5 sm:flex-row sm:items-center">
+                    <div className="panel-enter mt-6 flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-background/80 p-5 sm:flex-row sm:items-center">
                       <p className="text-sm leading-relaxed text-muted-foreground">
                         <strong className="font-semibold text-foreground">Why: </strong>
                         {currentQuestion.explanation}
                       </p>
                       <Button
                         onClick={handleNextQuestion}
-                        className="h-10 shrink-0 whitespace-nowrap rounded-lg bg-gold px-5 text-sm font-semibold text-gold-foreground hover:bg-gold/90"
+                        className="btn-shimmer h-10 shrink-0 whitespace-nowrap rounded-lg bg-gold px-5 text-sm font-semibold text-gold-foreground hover:bg-gold/90"
                       >
                         {questionIndex < QUIZ_QUESTIONS.length - 1
                           ? "Next scenario"
@@ -567,7 +575,10 @@ export function AstroCatAcademy() {
 
         {/* Tab 3: Crypto Slang Dictionary */}
         {activeTab === "slang" && (
-          <div role="tabpanel" className="mt-6 rounded-xl border border-border bg-card p-6 md:p-8">
+          <div
+            role="tabpanel"
+            className="panel-enter mt-6 rounded-xl border border-border bg-card p-6 md:p-8"
+          >
             <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 md:flex-row md:items-center">
               <div className="relative flex-1 md:max-w-md">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -624,8 +635,10 @@ export function AstroCatAcademy() {
             ) : (
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredGlossary.map((entry) => (
-                  <article
+                  <InteractiveCard
                     key={entry.term}
+                    as="article"
+                    maxTilt={2.5}
                     className="flex flex-col rounded-xl border border-border bg-background/60 p-5"
                   >
                     <p className="text-xs font-medium text-gold">{entry.category}</p>
@@ -639,7 +652,7 @@ export function AstroCatAcademy() {
                       <span className="font-medium text-foreground">In practice: </span>
                       {entry.example}
                     </p>
-                  </article>
+                  </InteractiveCard>
                 ))}
               </div>
             )}
