@@ -15,19 +15,21 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 text-foreground">
-      <div className="max-w-md text-center">
-        <h1 className="font-display text-7xl font-bold text-gold">404</h1>
-        <h2 className="mt-4 font-display text-2xl font-semibold text-foreground">Page not found</h2>
+    <div className="cosmos-bg flex min-h-screen items-center justify-center px-4 text-foreground">
+      <div className="cate-card-gold max-w-md rounded-3xl p-8 text-center">
+        <h1 className="gold-gradient-text font-display text-7xl font-bold">404</h1>
+        <h2 className="mt-4 font-display text-2xl font-bold text-foreground">
+          Lost in deep orbit.
+        </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you are looking for does not exist or has drifted out of orbit.
+          The page you looked for drifted beyond the lunar horizon.
         </p>
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            className="cate-btn-gold inline-flex items-center justify-center rounded-2xl px-6 py-3 font-display text-base font-bold"
           >
-            Return home
+            Return to ASTROCAT
           </Link>
         </div>
       </div>
@@ -43,13 +45,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 text-foreground">
-      <div className="max-w-md text-center">
-        <h1 className="font-display text-xl font-semibold text-foreground">
-          This page could not load
-        </h1>
+    <div className="cosmos-bg flex min-h-screen items-center justify-center px-4 text-foreground">
+      <div className="cate-card max-w-md rounded-3xl p-8 text-center">
+        <h1 className="font-display text-2xl font-bold text-ember">Orbit glitch detected</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. Try refreshing or return to the home page.
+          Something tripped on our end. Try again or return to the main mission page.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
@@ -58,13 +58,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            className="cate-btn-gold inline-flex items-center justify-center rounded-2xl px-5 py-2.5 font-display text-sm font-bold"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="cate-btn-outline inline-flex items-center justify-center rounded-2xl px-5 py-2.5 font-display text-sm font-bold"
           >
             Go home
           </a>
@@ -79,18 +79,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ASTROCAT ($ASTRO) — Solana Astronaut Cat Memecoin" },
+      { title: "ASTROCAT ($ASTRO) — One Coin. One Space Cat. No Promises." },
       {
         name: "description",
         content:
-          "Official portal for ASTROCAT ($ASTRO) on Solana. Verify the contract, explore live market data, learn Web3 safety in AstroCat Academy, and create memes.",
+          "ASTROCAT ($ASTRO) on Solana — Nine Lives lore, The 4 Laws, 0% tax, 1B fixed supply, The Ritual buying guide, and AstroCat Academy.",
       },
       { name: "author", content: "ASTROCAT Community" },
-      { property: "og:title", content: "ASTROCAT ($ASTRO) — Nine Lives in Orbit" },
+      {
+        property: "og:title",
+        content: "ASTROCAT ($ASTRO) — One Coin. One Space Cat. No Promises.",
+      },
       {
         property: "og:description",
         content:
-          "Verify the official Solana contract, inspect live DEX Screener liquidity, learn Web3 safety in AstroCat Academy, and join the community.",
+          "Fair-born Solana cat memecoin. Verify the official CA, read the Nine Lives, and follow The Ritual.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -112,7 +115,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.png?v=astrocoin", type: "image/png" },
       { rel: "icon", href: "/favicon.ico?v=astrocoin", type: "image/x-icon" },
@@ -131,7 +134,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="bg-background text-foreground antialiased selection:bg-gold/30 selection:text-foreground">
+      <body className="bg-background text-foreground antialiased selection:bg-gold selection:text-obsidian">
         {children}
         <Scripts />
       </body>

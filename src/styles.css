@@ -9,13 +9,13 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system: Deep-space obsidian & brushed celestial gold inspired by cate.meme.
- * 60% neutral obsidian canvas, 30% structural slate surfaces & crisp parchment ink,
- * 10% focused gold accents. All color tokens defined in oklch for perceptual uniformity.
+ * Design system: Faithful cate.meme dark obsidian & gold medallion aesthetic.
+ * Near-black cosmos (#07060A), elevated obsidian cards (#110F17), warm gold (#F2B92E),
+ * ember orange (#FF5A2A), and soft ivory typography (#F4EDE0).
  */
 
 @theme inline {
-  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
   --font-sans: "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   --radius-sm: calc(var(--radius) - 4px);
@@ -23,8 +23,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --radius-3xl: calc(var(--radius) + 14px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -44,74 +43,39 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-pump: var(--pump);
-  --color-sun: var(--sun);
-  --color-space: var(--space);
-  --color-space-foreground: var(--space-foreground);
-  --color-space-muted: var(--space-muted);
   --color-gold: var(--gold);
-  --color-gold-foreground: var(--gold-foreground);
-  --shadow-menu: var(--menu-shadow);
-  --color-ink: var(--foreground);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-ember: var(--ember);
+  --color-ivory: var(--ivory);
+  --color-obsidian: var(--obsidian);
 }
 
-:root {
+:root,
+.dark {
   color-scheme: dark;
-  --radius: 0.75rem;
-  --background: oklch(0.145 0.012 260);
-  --foreground: oklch(0.955 0.012 88);
-  --card: oklch(0.185 0.014 260);
-  --card-foreground: oklch(0.955 0.012 88);
-  --popover: oklch(0.195 0.015 260);
-  --popover-foreground: oklch(0.955 0.012 88);
-  --primary: oklch(0.82 0.145 86);
-  --primary-foreground: oklch(0.15 0.014 260);
-  --secondary: oklch(0.23 0.016 260);
-  --secondary-foreground: oklch(0.92 0.012 88);
-  --muted: oklch(0.21 0.014 260);
-  --muted-foreground: oklch(0.71 0.014 255);
-  --accent: oklch(0.25 0.018 260);
-  --accent-foreground: oklch(0.955 0.012 88);
-  --sun: oklch(0.86 0.14 88);
-  --destructive: oklch(0.68 0.18 24);
-  --destructive-foreground: oklch(0.145 0.012 260);
-  --border: oklch(0.955 0.012 88 / 12%);
-  --input: oklch(0.955 0.012 88 / 16%);
-  --ring: oklch(0.82 0.145 86);
-  --pump: oklch(0.76 0.16 158);
-  --space: oklch(0.115 0.012 262);
-  --space-foreground: oklch(0.96 0.012 88);
-  --space-muted: oklch(0.74 0.015 255);
-  --gold: oklch(0.82 0.145 86);
-  --gold-foreground: oklch(0.15 0.014 260);
-  --menu-shadow: 0 20px 44px oklch(0.05 0.01 260 / 65%);
-  --chart-1: oklch(0.82 0.145 86);
-  --chart-2: oklch(0.76 0.16 158);
-  --chart-3: oklch(0.68 0.14 235);
-  --chart-4: oklch(0.74 0.12 55);
-  --chart-5: oklch(0.68 0.18 24);
-  --sidebar: oklch(0.165 0.013 260);
-  --sidebar-foreground: oklch(0.955 0.012 88);
-  --sidebar-primary: oklch(0.82 0.145 86);
-  --sidebar-primary-foreground: oklch(0.15 0.014 260);
-  --sidebar-accent: oklch(0.23 0.016 260);
-  --sidebar-accent-foreground: oklch(0.955 0.012 88);
-  --sidebar-border: oklch(0.955 0.012 88 / 12%);
-  --sidebar-ring: oklch(0.82 0.145 86);
+  --radius: 1rem;
+  --background: #07060a;
+  --foreground: #f4ede0;
+  --card: #110f17;
+  --card-foreground: #f4ede0;
+  --popover: #110f17;
+  --popover-foreground: #f4ede0;
+  --primary: #f2b92e;
+  --primary-foreground: #07060a;
+  --secondary: #ff5a2a;
+  --secondary-foreground: #07060a;
+  --muted: #181520;
+  --muted-foreground: #a39b8f;
+  --accent: #211c2b;
+  --accent-foreground: #f4ede0;
+  --destructive: #ff5a2a;
+  --destructive-foreground: #07060a;
+  --border: rgba(244, 237, 224, 0.12);
+  --input: rgba(244, 237, 224, 0.16);
+  --ring: #f2b92e;
+  --gold: #f2b92e;
+  --ember: #ff5a2a;
+  --ivory: #f4ede0;
+  --obsidian: #07060a;
 }
 
 @layer base {
@@ -121,17 +85,16 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--background);
+    color: var(--foreground);
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
-    letter-spacing: 0.01em;
+    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
 
   h1,
@@ -142,9 +105,16 @@
   }
 }
 
+/* Desktop custom cat-paw cursor mode: hide native pointer only on fine mouse devices */
+@media (hover: hover) and (pointer: fine) {
+  body.paw-cursor-active,
+  body.paw-cursor-active * {
+    cursor: none !important;
+  }
+}
+
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
 }
 
 .font-mono-tabular {
@@ -153,103 +123,79 @@
 }
 
 section[id] {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 108px;
 }
 
-/* Below-the-fold layout/paint skip for faster First Paint & smooth scrolling */
-.cv-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 680px;
+/* ---------- cate.meme Obsidian & Gold Surface Primitives ---------- */
+.cate-card {
+  background: linear-gradient(180deg, rgba(22, 19, 30, 0.92) 0%, rgba(13, 11, 18, 0.96) 100%);
+  border: 1px solid rgba(244, 237, 224, 0.12);
+  box-shadow:
+    0 20px 50px -24px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 0 rgba(242, 185, 46, 0.12);
 }
 
-/* Subtle deep-space background dot grid */
-.starfield-grid {
+.cate-card-gold {
+  background: linear-gradient(180deg, rgba(30, 24, 16, 0.94) 0%, rgba(14, 12, 18, 0.96) 100%);
+  border: 1px solid rgba(242, 185, 46, 0.36);
+  box-shadow:
+    0 24px 60px -26px rgba(242, 185, 46, 0.25),
+    inset 0 1px 0 0 rgba(242, 185, 46, 0.28);
+}
+
+.cate-btn-gold {
+  background: linear-gradient(135deg, #f7ca4f 0%, #f2b92e 55%, #d99514 100%);
+  color: #07060a;
+  border: 1px solid rgba(255, 235, 173, 0.5);
+  box-shadow: 0 10px 28px -8px rgba(242, 185, 46, 0.48);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.cate-btn-gold:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 14px 36px -8px rgba(242, 185, 46, 0.62);
+}
+
+.cate-btn-outline {
+  background: rgba(17, 15, 23, 0.86);
+  color: #f4ede0;
+  border: 1px solid rgba(244, 237, 224, 0.18);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.cate-btn-outline:hover {
+  border-color: rgba(242, 185, 46, 0.55);
+  background: rgba(242, 185, 46, 0.08);
+}
+
+/* Deep cosmic atmosphere background */
+.cosmos-bg {
+  background-color: #07060a;
   background-image:
-    radial-gradient(oklch(0.82 0.145 86 / 10%) 1px, transparent 1px),
-    radial-gradient(oklch(0.955 0.012 88 / 6%) 1px, transparent 1px);
+    radial-gradient(ellipse 70% 45% at 78% 12%, rgba(242, 185, 46, 0.11), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 15% 42%, rgba(255, 90, 42, 0.07), transparent 62%),
+    radial-gradient(rgba(244, 237, 224, 0.06) 1px, transparent 1px);
   background-size:
-    48px 48px,
-    96px 96px;
-  background-position:
-    0 0,
-    24px 24px;
+    100% 100%,
+    100% 100%,
+    32px 32px;
 }
 
-/* ---------- 60fps GPU Starfield & Hero Orbit ---------- */
-@keyframes star-drift-slow {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-120px, -80px, 0);
-  }
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fff1c2 0%, #f2b92e 52%, #ff7b47 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-@keyframes star-drift-fast {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(96px, -64px, 0);
-  }
-}
-
-@keyframes hero-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1.04);
-  }
-  50% {
-    transform: translate3d(0, -10px, 0) scale(1.055);
-  }
-}
-
-.starfield-layer-a {
-  background-image:
-    radial-gradient(1.5px 1.5px at 14% 22%, oklch(0.955 0.012 88 / 55%) 50%, transparent 100%),
-    radial-gradient(1px 1px at 42% 68%, oklch(0.82 0.145 86 / 55%) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 76% 18%, oklch(0.955 0.012 88 / 45%) 50%, transparent 100%),
-    radial-gradient(1px 1px at 88% 72%, oklch(0.82 0.145 86 / 45%) 50%, transparent 100%),
-    radial-gradient(1px 1px at 28% 84%, oklch(0.955 0.012 88 / 40%) 50%, transparent 100%),
-    radial-gradient(1.2px 1.2px at 62% 38%, oklch(0.955 0.012 88 / 38%) 50%, transparent 100%);
-  background-size: 360px 360px;
-  animation: star-drift-slow 38s linear infinite;
-  will-change: transform;
-}
-
-.starfield-layer-b {
-  background-image:
-    radial-gradient(1.8px 1.8px at 22% 48%, oklch(0.82 0.145 86 / 42%) 50%, transparent 100%),
-    radial-gradient(1.2px 1.2px at 68% 12%, oklch(0.955 0.012 88 / 35%) 50%, transparent 100%),
-    radial-gradient(1.4px 1.4px at 84% 58%, oklch(0.82 0.145 86 / 35%) 50%, transparent 100%),
-    radial-gradient(1px 1px at 48% 90%, oklch(0.955 0.012 88 / 30%) 50%, transparent 100%);
-  background-size: 480px 480px;
-  animation: star-drift-fast 52s linear infinite;
-  will-change: transform;
-}
-
-.hero-orbit {
-  animation: hero-float 7.5s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Zero-block instant first-paint entrance (no initial opacity: 0 hide) */
-@keyframes hero-enter-lift {
-  from {
-    transform: translate3d(0, 10px, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.hero-enter {
-  animation: hero-enter-lift 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: var(--d, 0s);
-}
-
-/* ---------- Seamless Cosmic Ticker ---------- */
-@keyframes cosmic-marquee {
+/* ---------- Infinite Marquee Ticker ---------- */
+@keyframes marquee-scroll {
   from {
     transform: translate3d(0, 0, 0);
   }
@@ -258,166 +204,82 @@ section[id] {
   }
 }
 
-.cosmic-ticker-mask {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-}
-
-.cosmic-ticker-track {
+.marquee-track {
   display: flex;
   width: max-content;
-  animation: cosmic-marquee 26s linear infinite;
+  animation: marquee-scroll 26s linear infinite;
   will-change: transform;
 }
 
-.cosmic-ticker-mask:hover .cosmic-ticker-track,
-.cosmic-ticker-mask:focus-within .cosmic-ticker-track {
+.marquee-wrap:hover .marquee-track {
   animation-play-state: paused;
 }
 
-/* ---------- Brushed Gold Shimmer CTA ---------- */
-.btn-shimmer {
-  position: relative;
-  overflow: hidden;
-  transition:
-    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 150ms ease,
-    border-color 150ms ease;
-}
-
-.btn-shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    112deg,
-    transparent 26%,
-    oklch(0.99 0.02 90 / 45%) 49%,
-    transparent 72%
-  );
-  transform: translate3d(-120%, 0, 0);
-  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
-}
-
-.btn-shimmer:hover {
-  transform: translate3d(0, -1.5px, 0);
-}
-
-.btn-shimmer:hover::after {
-  transform: translate3d(120%, 0, 0);
-}
-
-.btn-shimmer:active {
-  transform: translate3d(0, 0.5px, 0) scale(0.985);
-}
-
-/* ---------- Desktop Mouse-Follow Spotlight & Micro 3D Tilt ---------- */
-.cosmic-card {
-  position: relative;
-  overflow: hidden;
-  --mx: 50%;
-  --my: 50%;
-  --rx: 0deg;
-  --ry: 0deg;
-  --spot-opacity: 0;
-  transition:
-    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms ease;
-}
-
-.cosmic-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: var(--spot-opacity);
-  background: radial-gradient(
-    280px circle at var(--mx) var(--my),
-    oklch(0.82 0.145 86 / 14%),
-    transparent 70%
-  );
-  transition: opacity 200ms ease;
-  z-index: 0;
-}
-
-.cosmic-card > * {
-  position: relative;
-  z-index: 1;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cosmic-card:hover {
-    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, -2px, 0);
-    border-color: oklch(0.82 0.145 86 / 34%);
+/* ---------- Ambient Floating Background Motion (GPU-only) ---------- */
+@keyframes float-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--rot-a, -8deg));
+  }
+  50% {
+    transform: translate3d(var(--dx, 14px), var(--dy, -20px), 0) rotate(var(--rot-b, 12deg));
   }
 }
 
-/* Scroll progress hairline */
-.progress {
+@keyframes slow-spin {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotate(360deg);
+  }
+}
+
+@keyframes twinkle-pop {
+  0%,
+  100% {
+    transform: scale(0.8) rotate(0deg);
+    opacity: 0.32;
+  }
+  50% {
+    transform: scale(1.22) rotate(18deg);
+    opacity: 0.92;
+  }
+}
+
+.ambient-float {
+  animation: float-drift var(--dur, 7.5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+
+.ambient-spin {
+  animation: slow-spin var(--dur, 24s) linear infinite;
+  will-change: transform;
+}
+
+.ambient-twinkle {
+  animation: twinkle-pop var(--dur, 3.8s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* ---------- Scroll Progress Hairline ---------- */
+.scroll-progress {
   transform: scaleX(var(--scroll, 0));
   transform-origin: left;
   will-change: transform;
 }
 
-/* Fast, snappy scroll reveals */
-[data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition:
-    opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--d, 0s);
-}
-
-[data-reveal].in {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-/* Panel swap animation (Academy tabs / quiz steps) */
-@keyframes panel-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 8px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.panel-enter {
-  animation: panel-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Safe-area spacing for compact mobile action bar */
-.mobile-buy-bar {
-  padding-bottom: max(10px, env(safe-area-inset-bottom));
-}
-
+/* ---------- Respect Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .starfield-layer-a,
-  .starfield-layer-b,
-  .hero-orbit,
-  .hero-enter,
-  .cosmic-ticker-track,
-  .panel-enter {
+  .marquee-track,
+  .ambient-float,
+  .ambient-spin,
+  .ambient-twinkle {
     animation: none !important;
-  }
-  .btn-shimmer,
-  .btn-shimmer::after,
-  .cosmic-card,
-  .cosmic-card::before {
-    transition: none !important;
-    transform: none !important;
-  }
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }
