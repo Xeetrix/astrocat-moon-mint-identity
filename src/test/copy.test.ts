@@ -7,8 +7,8 @@ describe("clipboard actions", () => {
   it("waits until the clipboard accepts the actual text", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal("navigator", { clipboard: { writeText } });
-    await copyText("4tfmjpbRsuYf94mygsvNo7nb8EevePWkGWvvF8humoon");
-    expect(writeText).toHaveBeenCalledWith("4tfmjpbRsuYf94mygsvNo7nb8EevePWkGWvvF8humoon");
+    await copyText("H7M7UhFmngbV9Kb4XL2vtJpkhMHeNUqYqcUN1eR8moon");
+    expect(writeText).toHaveBeenCalledWith("H7M7UhFmngbV9Kb4XL2vtJpkhMHeNUqYqcUN1eR8moon");
   });
   it("does not report success when permission is denied", async () => {
     vi.stubGlobal("navigator", {
