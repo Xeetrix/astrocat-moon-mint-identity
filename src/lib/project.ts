@@ -1,4 +1,4 @@
-export const CA = "HedgtVJ9s6N8ownA3StwUAo2WmPDaNzR6fkkyFwrscat";
+export const CA = "56xoQj42bPUThuj2RJrSksfbwx2rDML83Qfgdd1qtcat";
 export const CA_START = CA.slice(0, 4);
 export const CA_END = CA.slice(-4);
 export const X_URL = "https://x.com/AstroCatCoinSol";
